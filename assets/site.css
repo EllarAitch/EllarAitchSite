@@ -75,3 +75,11 @@ footer .email-link{color:var(--muted)}
 .eg-alt{background:var(--accent-soft);color:var(--accent)}
 .eg-row{display:flex;gap:10px;flex-wrap:wrap}
 .eg-addr{font-weight:700;font-size:18px;word-break:break-all}
+
+/* Out now (Bloxstalgia, Dec 2026) */
+.out .out-app{max-width:560px;margin:0 auto}
+.out-icon{display:block;width:96px;height:96px;border-radius:22px;margin:8px auto 14px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.store-badge{display:inline-block;margin-top:18px;line-height:0}
+.store-badge img{height:54px;width:auto}
+.soon-apps.one{grid-template-columns:1fr !important}
+.soon-apps.one .soon-app{max-width:560px;margin:0 auto;padding-left:0;border-left:0}
