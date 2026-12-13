@@ -83,3 +83,9 @@ footer .email-link{color:var(--muted)}
 .store-badge img{height:54px;width:auto}
 .soon-apps.one{grid-template-columns:1fr !important}
 .soon-apps.one .soon-app{max-width:560px;margin:0 auto;padding-left:0;border-left:0}
+
+/* social links in the footer */
+.socials{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 16px}
+.socials-label{font-weight:600;color:var(--muted);margin-right:4px}
+.socials a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted)}
+.socials a:hover,.socials a:focus-visible{border-color:currentColor;color:inherit}
