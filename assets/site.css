@@ -87,5 +87,7 @@ footer .email-link{color:var(--muted)}
 /* social links in the footer */
 .socials{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 16px}
 .socials-label{font-weight:600;color:var(--muted);margin-right:4px}
-.socials a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted)}
-.socials a:hover,.socials a:focus-visible{border-color:currentColor;color:inherit}
+.socials a{margin:0;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);transition:color .15s,border-color .15s}
+.socials a svg{width:20px;height:20px;display:block}
+.socials a:hover,.socials a:focus-visible{border-color:currentColor;color:var(--accent)}
+@media (max-width:360px){.socials{gap:8px 6px}.socials a{width:40px;height:40px}.socials-label{width:100%}}
