@@ -1,8 +1,11 @@
 # Free Supabase projects pause after a week without enough activity, and the apps
-# only send their counts once a month. This calls the ping() function (a tiny
-# read of the counts table) twice a day so the project stays awake. Supabase
-# says "a few requests each day" is usually enough; every 3 days was not
-# (pause warning email, 22 Nov 2026). Costs nothing.
+# only send their counts once a month. This calls the ping() function, which
+# writes a timestamp to the one-row keepalive table and reads the counts table,
+# every 3 hours so the project stays awake. Supabase says "a few requests each
+# day" is usually enough. Every 3 days was not (pause warning, 22 Nov 2026), and
+# twice a day read-only was not either (warning 15 Dec 2026): GitHub runs
+# scheduled jobs hours late and sometimes skips them, so some days got only one.
+# Costs nothing.
 #
 # Setup (once): GitHub repo > Settings > Secrets and variables > Actions > New secret
 #   SUPABASE_URL  e.g. https://abcdefghij.supabase.co
@@ -13,8 +16,9 @@
 name: Keep Supabase awake
 on:
   schedule:
-    # 03:17 and 15:17 UTC (about 1:47 pm and 1:47 am in Adelaide)
-    - cron: '17 3,15 * * *'
+    # Every 3 hours at 17 past (UTC). GitHub often runs these late or drops some,
+    # so 8 a day leaves plenty even on a bad day.
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 jobs:
   ping:
