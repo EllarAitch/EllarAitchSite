@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THEW: daily quotes and habit tracker for iPhone</title>
+<meta name="description" content="Over 1,000 quotes, one habit and a small dare each day, on 78 original wallpapers. Free to download on iPhone. No ads, no account and no subscription.">
+<link rel="canonical" href="https://ellaraitch.com/thew">
+<meta property="og:title" content="THEW: daily quotes and habit tracker">
+<meta property="og:description" content="Good words to read, and one thing you actually do. Free to download on iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ellaraitch.com/thew">
+<meta property="og:image" content="https://ellaraitch.com/assets/thew/share.jpg">
+<link rel="icon" href="./assets/thew-icon.png" type="image/png">
+<link rel="apple-touch-icon" href="./assets/thew-icon.png">
+<meta name="apple-itunes-app" content="app-id=6849858164">
+<meta name="theme-color" content="#121213">
+<link rel="preload" as="font" type="font/woff2" href="./assets/thew/f/cinzel-400.woff2" crossorigin>
+<link rel="stylesheet" href="./assets/thew/thew.css">
+</head>
+<body>
+<header class="top" id="top">
+  <img class="bgpic on" src="./assets/thew/h/sunrise-ranges-01-900.webp" srcset="./assets/thew/h/sunrise-ranges-01-900.webp 900w, ./assets/thew/h/sunrise-ranges-01-1350.webp 1350w" sizes="(min-width:700px) 1350px, 450px" alt="" fetchpriority="high">
+  <div class="in store">
+    <div class="who">
+      <img src="./assets/thew-icon.png" alt="" width="104" height="104">
+      <div><h1 class="name">THEW</h1><p>Daily quotes and habit tracker</p></div>
+    </div>
+    <div class="get"><a class="badge" href="https://apps.apple.com/app/id6849858164" data-goatcounter-click="click-app-store-thew" data-goatcounter-title="App Store: THEW" aria-label="Download THEW on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1798416000" alt="" width="168" height="56"></a><span>Free to download.<br>No ads. No account.</span></div>
+  </div>
+  <button class="next" id="next" type="button" aria-describedby="nq"><span class="q" id="nq" aria-live="polite">You are not behind. You are beginning.</span><small>Tap for a new quote</small></button>
+</header>
+
+<main>
+<section class="facts" aria-label="At a glance"><ul class="in">
+  <li><b>1,000+</b>quotes</li><li><b>78</b>wallpapers</li><li><b>22</b>fonts</li><li><b>0</b>ads</li>
+</ul></section>
+
+<section class="sec"><div class="in">
+  <h2>Make every quote look like yours.</h2>
+  <p class="sub">Night skies, storms, statues, sunrises and pirate ships, all made for THEW. Tap one to try it on.</p>
+  <div class="try" style="margin-top:36px">
+    <div class="stick">
+      <div class="phone"><div class="scr" id="scr"><p id="sq">The river cuts the stone by staying.</p></div></div>
+      <p class="wname" id="wname" aria-live="polite"></p>
+    </div>
+    <div>
+      <div class="cats" id="cats" role="group" aria-label="Wallpaper sets"></div>
+      <div id="rows"></div>
+      <h3 class="ft">Then pick a font</h3>
+      <div class="fonts" id="fonts" role="group" aria-label="Quote font"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec pic">
+  <img class="bgpic" src="./assets/thew/h/jetty-01-900.webp" srcset="./assets/thew/h/jetty-01-900.webp 900w, ./assets/thew/h/jetty-01-1350.webp 1350w" sizes="(min-width:700px) 1350px, 450px" alt="" loading="lazy">
+  <div class="in two">
+    <div>
+      <h2>One habit. One button.</h2>
+      <p class="sub">Pick one thing, and how often you'll really do it. Press the button when it's done. Rest days never count as a miss.</p>
+      <ul class="fin" aria-label="Button finishes you can earn">
+        <li><img src="./assets/thew/btn-bronze.webp" alt="" width="80" height="80" loading="lazy">Bronze</li>
+        <li><img src="./assets/thew/btn-gold.webp" alt="" width="80" height="80" loading="lazy">Gold</li>
+        <li><img src="./assets/thew/btn-violet.webp" alt="" width="80" height="80" loading="lazy">Violet</li>
+        <li><img src="./assets/thew/btn-blue.webp" alt="" width="80" height="80" loading="lazy">Blue</li>
+        <li><img src="./assets/thew/btn-pearl.webp" alt="" width="80" height="80" loading="lazy">Pearl</li>
+      </ul>
+      <p class="sub">Keep to your plan and the button earns new finishes. You can't buy one.</p>
+    </div>
+    <div class="press">
+      <button id="press" type="button" aria-label="Press the habit button"><img src="./assets/thew/btn-own.webp" alt="" width="230" height="230"></button>
+      <ul class="week" id="week" aria-hidden="true"><li>M</li><li>T</li><li>W</li><li>T</li><li>F</li><li>S</li><li>S</li></ul>
+      <p class="say" id="say" aria-live="polite">Walk after dinner, 3 times a week. Go on, press it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:#17130f"><div class="in two flip">
+  <div>
+    <h2>One small dare a day.</h2>
+    <p class="sub">Flip Fortuna's coin and she gives you something small and good to do today. The Romans had her on their coins. Now she's on your phone.</p>
+  </div>
+  <div class="dare">
+    <div class="coinw"><button id="coin" type="button" aria-label="Flip the coin for a dare"><img src="./assets/thew/heads.webp" alt="" width="236" height="236"><img src="./assets/thew/tails.webp" alt="" width="236" height="236"></button></div>
+    <div class="card" id="card" aria-live="polite"><p class="sub" style="margin-inline:auto">Tap the coin.</p></div>
+  </div>
+</div></section>
+
+<section class="sec pic">
+  <img class="bgpic" src="./assets/thew/h/forest-canopy-01-900.webp" srcset="./assets/thew/h/forest-canopy-01-900.webp 900w, ./assets/thew/h/forest-canopy-01-1350.webp 1350w" sizes="(min-width:700px) 1350px, 450px" alt="" loading="lazy">
+  <div class="in two">
+    <div>
+      <h2>It lives on your Home Screen.</h2>
+      <p class="sub">See your quote without opening a thing, and press your habit button right from the Home Screen. Quotes go on your Lock Screen too, and change as often as you like, from once a day to every hour.</p>
+    </div>
+    <div class="home" style="background-image:url(./assets/thew/h/sunset-savanna-01-900.webp)" role="img" aria-label="THEW's quote and habit button widgets on an iPhone Home Screen">
+      <div class="wq" style="background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(./assets/thew/w/sunset-stormbeach-01.webp)">Small steps + every day = a different life.</div>
+      <img class="wb" src="./assets/thew/btn-gold.webp" alt="" width="140" height="140" loading="lazy"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+</section>
+
+<section class="sec"><div class="in">
+  <h2>Free, with one optional unlock.</h2>
+  <p class="sub">No subscription. If you love it, you pay once and it's yours.</p>
+  <div class="price">
+    <div><h3>Free</h3><ul>
+      <li>Over 1,000 quotes across 43 topics</li><li>Your habit button and its finishes</li><li>A new dare every day</li><li>Home Screen and Lock Screen widgets</li><li>A set of wallpapers and fonts</li><li>Up to 10 quotes of your own</li></ul></div>
+    <div class="un"><h3>Unlock everything, once</h3><ul>
+      <li>All 78 wallpapers, 22 fonts and 5 themes</li><li>More app icons</li><li>Habit insights</li><li>Your own words on the button</li><li>Unlimited quotes of your own</li><li>Add a quote from a photo or screenshot</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sec" style="background:#1a2330"><div class="in">
+  <h2>Nobody's watching.</h2>
+  <p class="sub">THEW has no ads, no accounts and no tracking. Your habit and your quotes stay on your phone and in your own iCloud.</p>
+</div></section>
+
+<section class="sec pic last">
+  <img class="bgpic" src="./assets/thew/h/night-ridge-stars-01-900.webp" srcset="./assets/thew/h/night-ridge-stars-01-900.webp 900w, ./assets/thew/h/night-ridge-stars-01-1350.webp 1350w" sizes="(min-width:700px) 1350px, 450px" alt="" loading="lazy">
+  <div class="in">
+    <h2>Start with one thing.</h2>
+    <p class="sub">Thew is an Old English word for the habits that shape who you are.</p>
+    <a class="badge" href="https://apps.apple.com/app/id6849858164" data-goatcounter-click="click-app-store-thew" data-goatcounter-title="App Store: THEW" aria-label="Download THEW on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1798416000" alt="" width="168" height="56"></a>
+  </div>
+</section>
+</main>
+
+<footer><div class="in">Made in Australia by <a href="./">Ellar Aitch™</a>, a one-person studio.<br><a href="privacy">Privacy</a> · <a href="support">Support</a> · <a href="https://www.instagram.com/thew.quotes" rel="noopener" target="_blank" data-goatcounter-click="click-instagram-thew" data-goatcounter-title="Instagram: THEW">@thew.quotes</a><br>App Store is a trademark of Apple Inc.</div></footer>
+
+<div class="bar" id="bar"><div><img class="ic" src="./assets/thew-icon.png" alt="" width="46" height="46"><span><b class="name">THEW</b><p>Free on iPhone</p></span><a class="badge" href="https://apps.apple.com/app/id6849858164" data-goatcounter-click="click-app-store-thew" data-goatcounter-title="App Store: THEW" aria-label="Download THEW on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1798416000" alt="" width="168" height="56"></a></div></div>
+<script src="./assets/thew/thew.js" defer></script>
+<script data-goatcounter="https://ellaraitch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
