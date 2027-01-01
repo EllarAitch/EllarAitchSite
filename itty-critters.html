@@ -25,6 +25,7 @@
       <div class="who"><img src="./assets/itty-critters-icon.png" alt="" width="92" height="92"><h1>Itty Critters</h1></div>
       <p class="tag">Three gentle puzzle games on a tiny planet full of critters who are always happy to see your child.</p>
       <div class="get"><a class="badge" href="https://apps.apple.com/app/id6837569823" data-goatcounter-click="click-app-store-itty-critters" data-goatcounter-title="App Store: Itty Critters" aria-label="Download Itty Critters on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1798761600" alt="" width="162" height="54"></a><span>For iPhone and iPad.<br>No ads. Nothing to buy in the app.</span></div>
+      <a class="giftlink" href="#free" data-goatcounter-click="itty-code-hero-link" data-goatcounter-title="Itty Critters free code: hero link">🎁 Launch gift: 25 free copies for parents</a>
     </div>
     <img class="phone" src="./assets/itty/shot-1.webp" srcset="./assets/itty/shot-1.webp 520w, ./assets/itty/shot-1-780.webp 780w" sizes="320px" alt="The Itty Critters home screen: a tiny planet with the three games around it" width="520" height="1129" fetchpriority="high">
   </div>
@@ -34,6 +35,26 @@
 <section class="facts" aria-label="At a glance"><ul class="in">
   <li><b>0</b>ads, ever</li><li><b>0</b>things to buy</li><li><b>0</b>tracking</li><li><b>4</b>players</li>
 </ul></section>
+
+<section class="sec gift" id="free" aria-labelledby="gift-h"><div class="in">
+  <div class="giftcard">
+    <p class="k">Launch gift for parents</p>
+    <h2 id="gift-h">25 free copies, first in first served</h2>
+    <p class="sub">Leave your email and I'll send you an App Store code to download Itty Critters free. One per family.</p>
+    <p class="left" id="left" aria-live="polite"></p>
+    <form id="giftform" novalidate>
+      <div class="row">
+        <label><span>Your first name <i>(optional)</i></span><input name="name" autocomplete="given-name" maxlength="40"></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="200" inputmode="email"></label>
+      </div>
+      <label class="chk"><input type="checkbox" name="consent" required> I'm a parent or carer aged 18 or over, and I'm happy for Ellar Aitch to email my code to this address.</label>
+      <label class="chk"><input type="checkbox" name="updates"> Also email me now and then when there's a new Ellar Aitch app or game. <i>(optional)</i></label>
+      <button type="submit" data-goatcounter-click="itty-code-submit" data-goatcounter-title="Itty Critters free code: submit">Send me a free code</button>
+      <p class="msg" id="msg" role="status"></p>
+      <p class="fine">Codes go out by email within a couple of days and must be used within 4 weeks. Apple doesn't let people who download with a code leave a rating. Your email is used only for this (and updates, if you ticked that box). <a href="privacy#launch-codes">Privacy</a></p>
+    </form>
+  </div>
+</div></section>
 
 <section class="sec center"><div class="in">
   <h2>Three gentle puzzle games</h2>
@@ -87,6 +108,28 @@
 <div class="bar" id="bar"><div><img class="ic" src="./assets/itty-critters-icon.png" alt="" width="44" height="44"><span><b>Itty Critters</b><p>iPhone and iPad</p></span><a class="badge" href="https://apps.apple.com/app/id6837569823" data-goatcounter-click="click-app-store-itty-critters" data-goatcounter-title="App Store: Itty Critters" aria-label="Download Itty Critters on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1798761600" alt="" width="132" height="44"></a></div></div>
 <script>
 (function(){var b=document.getElementById('bar'),t=document.getElementById('top'),e=document.querySelector('.end');if(!('IntersectionObserver' in window))return;var a=true,c=false;function u(){b.classList.toggle('on',!a&&!c)}new IntersectionObserver(function(x){a=x[0].isIntersecting;u()}).observe(t);new IntersectionObserver(function(x){c=x[0].isIntersecting;u()}).observe(e)})();
+</script>
+<script>
+(function(){
+var U='https://cyujdimdstqiwgxhndvl.supabase.co/rest/v1/rpc/',K='sb_publishable_RpY3URrfNtm7MPJaR-eInA_LYBgtdoJ';
+function rpc(n,b){return fetch(U+n,{method:'POST',headers:{'apikey':K,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+var f=document.getElementById('giftform'),m=document.getElementById('msg'),l=document.getElementById('left');
+function full(){f.hidden=true;l.textContent='All 25 codes have been claimed. Thank you! You can still get Itty Critters on the App Store.'}
+function show(n){if(n<=0)full();else l.textContent=n+' of 25 codes left'}
+rpc('itty_codes_left').then(show).catch(function(){});
+f.addEventListener('submit',function(e){e.preventDefault();
+  var em=f.email.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){m.textContent='Please check your email address.';f.email.focus();return}
+  if(!f.consent.checked){m.textContent='Please tick the first box so I can email your code.';f.consent.focus();return}
+  var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';
+  rpc('claim_itty_code',{p_email:em,p_first_name:f.name.value.trim()||null,p_wants_updates:f.updates.checked}).then(function(r){
+    if(r==='ok'){f.innerHTML='<p class="done">You\'re in! Your code will arrive by email within a couple of days. Keep an eye on your junk folder too.</p>';if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'itty-code-claimed',title:'Itty Critters free code claimed',event:true});rpc('itty_codes_left').then(function(n){if(n>0)l.textContent=n+' of 25 codes left';else l.textContent='That was the last one!'}).catch(function(){})}
+    else if(r==='already'){m.textContent='That email is already on the list. Your code is on its way.';b.disabled=false}
+    else if(r==='full'){full()}
+    else{m.textContent='Please check your email address.';b.disabled=false}
+  }).catch(function(){m.textContent='Something went wrong. Please try again in a minute.';b.disabled=false})
+});
+})();
 </script>
 <script data-goatcounter="https://ellaraitch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
