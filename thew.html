@@ -18,6 +18,8 @@
 <link rel="preload" as="font" type="font/woff2" href="./assets/thew/f/cinzel-400.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/thew/thew.css">
 <link rel="stylesheet" href="./assets/family.css">
+<script>// The first screen opens on quotes, or on the habit button for people from a paid ad (the ads show it). #habit, #quotes and #coin open that one.
+{ const d = document.documentElement.dataset, h = location.hash.slice(1); if (/[?&](utm_campaign|campaign|utm_id)=\d{9,}/.test(location.search)) d.ad = '1'; d.tab = ['habit', 'quotes', 'coin'].includes(h) ? h : d.ad ? 'habit' : 'quotes'; }</script>
 </head>
 <body>
 <header class="top" id="top">
@@ -30,6 +32,26 @@
     <div class="get"><a class="badge" href="https://apps.apple.com/app/id6849858164" data-goatcounter-click="click-app-store-thew" data-goatcounter-title="App Store: THEW" aria-label="Download THEW on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1798416000" alt="" width="168" height="56"></a><span>Free to download.<br>No ads. No account.</span></div>
   </div>
   <button class="next" id="next" type="button" aria-describedby="nq"><span class="q" id="nq" aria-live="polite">You are not behind. You are beginning.</span><small>Tap for a new quote</small></button>
+  <div class="pane day">
+    <h2>One habit. One button.</h2>
+    <div class="press">
+      <button class="pb" type="button" aria-label="Press the habit button"><img src="./assets/thew/btn-own.webp" alt="" width="230" height="230"></button>
+      <ul class="week" aria-hidden="true"><li>M</li><li>T</li><li>W</li><li>T</li><li>F</li><li>S</li><li>S</li></ul>
+      <p class="say" aria-live="polite">Walk after dinner, 3 times a week. Go on, press it.</p>
+    </div>
+  </div>
+  <div class="pane luck">
+    <h2>One small dare a day.</h2>
+  <div class="dare">
+    <div class="coinw"><button class="cn" type="button" aria-label="Flip the coin for a dare"><img src="./assets/thew/heads.webp" alt="" width="236" height="236"><img src="./assets/thew/tails.webp" alt="" width="236" height="236"></button></div>
+    <div class="card" aria-live="polite"><p class="sub" style="margin-inline:auto">Tap Fortuna’s coin.</p></div>
+  </div>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="What THEW does">
+    <button type="button" data-tab="habit"><img src="./assets/thew/btn-bronze.webp" alt="" width="44" height="44">Habit</button>
+    <button type="button" data-tab="quotes"><img src="./assets/thew/w/sunrise-ranges-01.webp" alt="" width="44" height="44">Quotes</button>
+    <button type="button" data-tab="coin"><img src="./assets/thew/heads.webp" alt="" width="44" height="44">Fortuna’s coin</button>
+  </div>
 </header>
 
 <main>
@@ -70,9 +92,9 @@
       <p class="sub">Keep to your plan and the button earns new finishes. You can't buy one.</p>
     </div>
     <div class="press">
-      <button id="press" type="button" aria-label="Press the habit button"><img src="./assets/thew/btn-own.webp" alt="" width="230" height="230"></button>
-      <ul class="week" id="week" aria-hidden="true"><li>M</li><li>T</li><li>W</li><li>T</li><li>F</li><li>S</li><li>S</li></ul>
-      <p class="say" id="say" aria-live="polite">Walk after dinner, 3 times a week. Go on, press it.</p>
+      <button class="pb" type="button" aria-label="Press the habit button"><img src="./assets/thew/btn-own.webp" alt="" width="230" height="230"></button>
+      <ul class="week" aria-hidden="true"><li>M</li><li>T</li><li>W</li><li>T</li><li>F</li><li>S</li><li>S</li></ul>
+      <p class="say" aria-live="polite">Walk after dinner, 3 times a week. Go on, press it.</p>
     </div>
   </div>
 </section>
@@ -83,8 +105,8 @@
     <p class="sub">Flip Fortuna's coin and she gives you something small and good to do today. The Romans had her on their coins. Now she's on your phone.</p>
   </div>
   <div class="dare">
-    <div class="coinw"><button id="coin" type="button" aria-label="Flip the coin for a dare"><img src="./assets/thew/heads.webp" alt="" width="236" height="236"><img src="./assets/thew/tails.webp" alt="" width="236" height="236"></button></div>
-    <div class="card" id="card" aria-live="polite"><p class="sub" style="margin-inline:auto">Tap the coin.</p></div>
+    <div class="coinw"><button class="cn" type="button" aria-label="Flip the coin for a dare"><img src="./assets/thew/heads.webp" alt="" width="236" height="236"><img src="./assets/thew/tails.webp" alt="" width="236" height="236"></button></div>
+    <div class="card" aria-live="polite"><p class="sub" style="margin-inline:auto">Tap the coin.</p></div>
   </div>
 </div></section>
 

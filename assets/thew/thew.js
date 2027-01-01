@@ -97,6 +97,16 @@ for (const i of document.querySelectorAll('.badge img')) {
   if (i.complete && !i.naturalWidth) f(); else i.addEventListener('error', f, { once: true });
 }
 
+// First screen: habit, quotes and Fortuna's coin side by side; a tap swaps what shows above them
+const DOC = document.documentElement.dataset;
+{
+  const bs = [...$('#tabs').children], show = (t) => { DOC.tab = t; for (const b of bs) b.setAttribute('aria-pressed', b.dataset.tab === t); };
+  for (const b of bs) b.addEventListener('click', () => show(b.dataset.tab));
+  show(DOC.tab);
+  // App Store taps from a paid ad are counted separately
+  if (DOC.ad) for (const a of document.querySelectorAll('[data-goatcounter-click="click-app-store-thew"]')) { a.dataset.goatcounterClick += '-ad'; a.dataset.goatcounterTitle += ' (from ad)'; }
+}
+
 // First screen: tap for a new quote and wallpaper
 const HERO = [
   ['sunrise-ranges-01', 'You are not behind. You are beginning.'],
@@ -122,7 +132,7 @@ const HERO = [
     setTimeout(() => { q.textContent = HERO[n][1]; q.classList.remove('out'); busy = false; pic((n + 1) % HERO.length); }, 350);
   };
   $('#next').addEventListener('click', go);
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setTimeout(go, 5500); // moves once by itself, so people see it can
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setTimeout(() => { if (DOC.tab === 'quotes') go(); }, 5500); // moves once by itself, so people see it can
   window.addEventListener('load', () => pic(1));
 }
 
@@ -168,11 +178,11 @@ const HERO = [
 }
 
 // The habit button: three presses fill the week
-{
-  const days = [...$('#week').children], img = $('#press img'), say = $('#say'), on = [0, 2, 4]; let n = 0;
+for (const box of document.querySelectorAll('.press')) {
+  const days = [...box.querySelector('.week').children], img = box.querySelector('.pb img'), say = box.querySelector('.say'), on = [0, 2, 4]; let n = 0;
   const SAY = ['1 of 3. Off you go.', '2 of 3. One more.', '3 of 3. Bronze earned, and the rest are rest days.'];
   new Image().src = './assets/thew/btn-bronze.webp';
-  $('#press').addEventListener('click', () => {
+  box.querySelector('.pb').addEventListener('click', () => {
     if (n === 3) { n = 0; days.forEach((d) => { d.className = ''; }); img.src = './assets/thew/btn-own.webp'; say.textContent = 'New week. Same one thing.'; return; }
     days[on[n]].className = 'y'; say.textContent = SAY[n++];
     if (n === 3) { img.src = './assets/thew/btn-bronze.webp'; days.forEach((d) => { if (!d.className) d.className = 'r'; }); }
@@ -180,9 +190,9 @@ const HERO = [
 }
 
 // Fortuna's coin
-{
+for (const box of document.querySelectorAll('.dare')) {
   const D = [['Courage', 'Make the call', 'Make the phone call you’ve been putting off.'], ['Honesty', 'Keep your word', 'Do one thing you told someone you’d do.'], ['Courage', 'Be a beginner', 'Try something you might be bad at.'], ['Honesty', 'Real answer', 'When someone asks how you are, tell them the truth.'], ['Courage', 'Ask for help', 'Let one person help you with something you’ve been doing alone.'], ['Honesty', 'Give the credit', 'Tell people whose idea or work it really was.']];
-  let n = 0, turn = 0, busy = false; const card = $('#card'), coin = $('#coin');
+  let n = 0, turn = 0, busy = false; const card = box.querySelector('.card'), coin = box.querySelector('.cn');
   coin.addEventListener('click', () => {
     if (busy) return; busy = true; turn += 900; coin.style.transform = `rotateY(${turn}deg)`; card.style.opacity = 0;
     setTimeout(() => {
