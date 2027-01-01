@@ -42,20 +42,33 @@ header nav a:hover,header nav a[aria-current]{background:var(--accent-soft)}
 .app.thew .get{color:#10161d}
 .app .price{display:block;font-size:14px;font-weight:500;margin-top:9px}
 .app .phone{display:block;width:100%;height:auto;border:7px solid #17130f;border-radius:38px;box-shadow:0 18px 40px rgba(0,0,0,.28);z-index:-1;position:relative}
+.pocket{display:none}
 @media (min-width:900px){
   .apps{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .app{display:flex;flex-direction:column;height:640px;padding:26px 26px 0}
+  .app{height:640px;padding:26px 26px 0}
   .app .phone{width:min(74%,270px);margin:26px auto 0;transition:transform .35s}
 }
 @media (min-width:900px) and (hover:hover){.app:hover .phone{transform:translateY(-12px)}}
 @media (max-width:899px){
-  .app{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:0 14px;padding:20px 18px 20px 20px;min-height:236px;align-items:center}
-  .app .phone{position:absolute;right:16px;top:24px;width:32%;max-width:190px;border-width:5px;border-radius:24px}
-  .app .id{align-items:flex-start;flex-direction:column;gap:10px}
-  .app .id img{width:52px;height:52px;border-radius:12px}
-  .app .say{font-size:16px;margin:8px 0 14px}
+  .app{padding:18px 20px 22px}
+  .app .in{position:relative;min-height:236px;padding-right:calc(min(36%,190px) + 14px)}
+  .app .phone{position:absolute;right:0;top:14px;width:min(36%,190px);border-width:5px;border-radius:24px}
+  .app .say{font-size:16px}
 }
-@media (min-width:560px) and (max-width:899px){.app{min-height:260px;padding-left:28px}.app .phone{right:36px}}
+/* Phones: cards in a wallet. Each card tucks behind the next, and the last one sits in the pocket. */
+.wallet{gap:0;padding-bottom:0}
+.wallet .app{padding-bottom:30px;border-radius:24px 24px 0 0;box-shadow:0 -5px 16px rgba(0,0,0,.2)}
+.wallet .app+.app{margin-top:-24px}
+.wallet .more{display:grid;grid-template-rows:0fr;visibility:hidden;overflow:hidden}
+.wallet .open .more{grid-template-rows:1fr;visibility:visible}
+.wallet .in{min-height:0;overflow:hidden}
+.wallet .open .in{min-height:236px}
+.wallet .open{padding-bottom:24px}
+.wallet .id{min-height:60px}
+.wallet .app:not(.open) .id::before{content:"";order:3;margin-left:auto;flex:none;width:11px;height:11px;margin-right:6px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px)}
+.wallet.ready .more{transition:grid-template-rows .38s cubic-bezier(.3,.9,.3,1),visibility .38s}
+.wallet .pocket{display:flex;align-items:center;justify-content:center;position:relative;z-index:2;height:74px;margin:-24px 0 0;border-radius:10px 10px 28px 28px;background:var(--coral);color:#1F1A17;font-weight:500;font-size:15px;box-shadow:0 -6px 16px rgba(0,0,0,.25)}
+.wallet .pocket::after{content:"";position:absolute;inset:7px;border:2px dashed rgba(31,26,23,.4);border-radius:5px 5px 21px 21px;pointer-events:none}
 
 /* Home: the promise, same three rows on both sides */
 .promise{padding-block:clamp(56px,7vw,104px)}
@@ -132,4 +145,4 @@ footer .email-link{color:var(--muted)}
 .eg-row{display:flex;gap:10px;flex-wrap:wrap}
 .eg-addr{font-weight:700;font-size:18px;word-break:break-all}
 
-@media (prefers-reduced-motion:reduce){.app,.app .phone{transition:none}.app:hover .phone{transform:none!important}}
+@media (prefers-reduced-motion:reduce){.app,.app .phone,.wallet.ready .more{transition:none}.app:hover .phone{transform:none!important}}
