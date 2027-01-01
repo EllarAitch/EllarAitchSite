@@ -17,6 +17,7 @@
 <meta name="theme-color" content="#8fd3ff">
 <link rel="preload" as="font" type="font/woff2" href="./assets/itty/f/baloo2-var.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/itty/itty.css">
+<link rel="stylesheet" href="./assets/family.css">
 </head>
 <body>
 <header class="top" id="top">
@@ -27,7 +28,13 @@
       <div class="get"><a class="badge" href="https://apps.apple.com/app/id6837569823" data-goatcounter-click="click-app-store-itty-critters" data-goatcounter-title="App Store: Itty Critters" aria-label="Download Itty Critters on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1798761600" alt="" width="162" height="54"></a><span>For iPhone and iPad.<br>No ads. Nothing to buy in the app.</span></div>
       <a class="giftlink" href="#free" data-goatcounter-click="itty-code-hero-link" data-goatcounter-title="Itty Critters free code: hero link">🎁 Launch gift: 25 free copies for parents</a>
     </div>
-    <img class="phone" src="./assets/itty/shot-1.webp" srcset="./assets/itty/shot-1.webp 520w, ./assets/itty/shot-1-780.webp 780w" sizes="320px" alt="The Itty Critters home screen: a tiny planet with the three games around it" width="520" height="1129" fetchpriority="high">
+    <div class="play" id="play" role="group" aria-label="Try two of the games">
+      <div class="pick"><button type="button" data-g="pour" aria-pressed="true">Pour Pals</button><button type="button" data-g="pairs" aria-pressed="false">Sunset Pairs</button></div>
+      <p class="tip" aria-live="polite">Tap a tube, then tap where to pour.</p>
+      <div class="stage"></div>
+      <div class="acts"><button type="button" class="undo">Undo</button><button type="button" class="again">New game</button></div>
+      <div class="crits"><button type="button" aria-label="Tap the bunny"><img src="./assets/itty/c-bunny.webp" alt=""></button><button type="button" aria-label="Tap the frog"><img src="./assets/itty/c-frog.webp" alt=""></button><button type="button" aria-label="Tap the penguin"><img src="./assets/itty/c-penguin.webp" alt=""></button><button type="button" aria-label="Tap the fox"><img src="./assets/itty/c-fox.webp" alt=""></button><button type="button" aria-label="Tap the hedgehog"><img src="./assets/itty/c-hedgehog.webp" alt=""></button></div>
+    </div>
   </div>
 </header>
 
@@ -103,9 +110,20 @@
 </div></section>
 </main>
 
+<section class="family" aria-label="More from Ellar Aitch"><div class="in">
+  <p>More from Ellar Aitch</p>
+  <ul>
+    <li><a href="thew" data-goatcounter-click="click-family-thew" data-goatcounter-title="More apps: THEW"><img src="./assets/thew-icon.png" alt="" width="56" height="56" loading="lazy"><span><b>THEW</b>Quotes and one habit</span></a></li>
+    <li><a href="bloxstalgia" data-goatcounter-click="click-family-bloxstalgia" data-goatcounter-title="More apps: Bloxstalgia"><img src="./assets/bloxstalgia-icon.png" alt="" width="56" height="56" loading="lazy"><span><b>Bloxstalgia</b>Nostalgic block puzzle</span></a></li>
+  </ul>
+  <a class="all" href="./">See our website</a>
+</div></section>
+
 <footer><div class="in">Made in Australia by <a href="./">Ellar Aitch™</a>, a one-person studio.<br><a href="privacy">Privacy</a> · <a href="support">Support</a><br>App Store is a trademark of Apple Inc.</div></footer>
 
 <div class="bar" id="bar"><div><img class="ic" src="./assets/itty-critters-icon.png" alt="" width="44" height="44"><span><b>Itty Critters</b><p>iPhone and iPad</p></span><a class="badge" href="https://apps.apple.com/app/id6837569823" data-goatcounter-click="click-app-store-itty-critters" data-goatcounter-title="App Store: Itty Critters" aria-label="Download Itty Critters on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us?releaseDate=1798761600" alt="" width="132" height="44"></a></div></div>
+<script src="./assets/family.js" defer></script>
+<script src="./assets/itty/play.js" defer></script>
 <script>
 (function(){var b=document.getElementById('bar'),t=document.getElementById('top'),e=document.querySelector('.end');if(!('IntersectionObserver' in window))return;var a=true,c=false;function u(){b.classList.toggle('on',!a&&!c)}new IntersectionObserver(function(x){a=x[0].isIntersecting;u()}).observe(t);new IntersectionObserver(function(x){c=x[0].isIntersecting;u()}).observe(e)})();
 </script>
