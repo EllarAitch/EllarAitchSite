@@ -43,6 +43,20 @@ h2{font-size:clamp(34px,6vw,54px);line-height:1.06;font-weight:700;letter-spacin
 .q.out{opacity:0;transform:translateY(-22px)}
 .next small{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));font-size:15px;font-weight:600;background:rgba(18,18,19,.55);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:9px 18px}
 
+/* the same screen for people from a habit ad: the button instead of the quote */
+.day{display:none}
+.habit .next,.habit .top .bgpic{display:none}
+.habit .top{background:#0d1017 url(h/night-ridge-stars-01-900.webp) 50% 100%/cover}
+.habit .day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6svh,26px);padding:10px 20px 22px;text-align:center}
+.habit .day h2{font-size:clamp(30px,5vw,50px)}
+.habit .day .press{gap:clamp(12px,2.4svh,22px)}
+.habit .day #press img{width:min(230px,24svh)}
+.habit .day .say{font-size:17px;min-height:3.1em;text-wrap:balance}
+@media(max-width:359px){.habit .day .week{gap:4px}.habit .day .week li{width:36px;height:48px}}
+@media(max-height:620px){.habit .top{min-height:640px}}
+.habit #hh{max-width:none}
+@media(min-width:840px){.habit .two:has(#hh){grid-template-columns:1fr}}
+
 /* App Store style facts */
 .facts{border-bottom:1px solid var(--line)}
 .facts ul{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;padding:0}

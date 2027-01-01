@@ -18,6 +18,8 @@
 <link rel="preload" as="font" type="font/woff2" href="./assets/thew/f/cinzel-400.woff2" crossorigin>
 <link rel="stylesheet" href="./assets/thew/thew.css">
 <link rel="stylesheet" href="./assets/family.css">
+<script>// People from a paid ad (the ads show the habit button) get the button first; #habit shows the same view for checking.
+if (/[?&](utm_campaign|campaign|utm_id)=\d{9,}/.test(location.search) || location.hash === '#habit') document.documentElement.classList.add('habit');</script>
 </head>
 <body>
 <header class="top" id="top">
@@ -30,6 +32,7 @@
     <div class="get"><a class="badge" href="https://apps.apple.com/app/id6849858164" data-goatcounter-click="click-app-store-thew" data-goatcounter-title="App Store: THEW" aria-label="Download THEW on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1798416000" alt="" width="168" height="56"></a><span>Free to download.<br>No ads. No account.</span></div>
   </div>
   <button class="next" id="next" type="button" aria-describedby="nq"><span class="q" id="nq" aria-live="polite">You are not behind. You are beginning.</span><small>Tap for a new quote</small></button>
+  <div class="day" id="day"><h2>One habit. One button.</h2></div>
 </header>
 
 <main>
@@ -58,7 +61,7 @@
   <img class="bgpic" src="./assets/thew/h/jetty-01-900.webp" srcset="./assets/thew/h/jetty-01-900.webp 900w, ./assets/thew/h/jetty-01-1350.webp 1350w" sizes="(min-width:700px) 1350px, 450px" alt="" loading="lazy">
   <div class="in two">
     <div>
-      <h2>One habit. One button.</h2>
+      <h2 id="hh">One habit. One button.</h2>
       <p class="sub">Pick one thing, and how often you'll really do it. Press the button when it's done. Rest days never count as a miss.</p>
       <ul class="fin" aria-label="Button finishes you can earn">
         <li><img src="./assets/thew/btn-bronze.webp" alt="" width="80" height="80" loading="lazy">Bronze</li>

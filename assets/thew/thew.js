@@ -97,6 +97,13 @@ for (const i of document.querySelectorAll('.badge img')) {
   if (i.complete && !i.naturalWidth) f(); else i.addEventListener('error', f, { once: true });
 }
 
+// From a habit ad: the button opens the page, its section comes next, and App Store taps are counted separately
+const HABIT = document.documentElement.classList.contains('habit');
+if (HABIT) {
+  $('#day').append($('.press')); $('.facts').after($('#hh').closest('.sec')); $('#hh').textContent = 'Keep going and it changes.';
+  for (const a of document.querySelectorAll('[data-goatcounter-click="click-app-store-thew"]')) { a.dataset.goatcounterClick += '-ad'; a.dataset.goatcounterTitle += ' (from ad)'; }
+}
+
 // First screen: tap for a new quote and wallpaper
 const HERO = [
   ['sunrise-ranges-01', 'You are not behind. You are beginning.'],
@@ -122,8 +129,8 @@ const HERO = [
     setTimeout(() => { q.textContent = HERO[n][1]; q.classList.remove('out'); busy = false; pic((n + 1) % HERO.length); }, 350);
   };
   $('#next').addEventListener('click', go);
-  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setTimeout(go, 5500); // moves once by itself, so people see it can
-  window.addEventListener('load', () => pic(1));
+  if (!HABIT && !matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setTimeout(go, 5500); // moves once by itself, so people see it can
+  if (!HABIT) window.addEventListener('load', () => pic(1));
 }
 
 // Try a wallpaper and a font on
