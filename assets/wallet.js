@@ -1,4 +1,4 @@
-/* Phones: the apps stack like cards in a wallet. Tapping a closed card brings it up; on the open card
+/* Phones: the apps stack like cards in a wallet. All start closed. Tapping one brings it up; on the open card
    the icon, name and panel go to the app's page. Without this script, every card is simply open. */
 (function () {
   var box = document.querySelector(".apps"), small = matchMedia("(max-width:640px)");

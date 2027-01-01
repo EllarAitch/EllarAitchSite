@@ -98,3 +98,45 @@ footer a{color:#fff}
 #giftform .fine{font-size:13px;color:var(--soft);margin-top:6px;text-align:center}
 #giftform .done{font-weight:800;font-size:19px;text-align:center;color:#166534;padding:10px 0}
 .giftlink{display:inline-block;margin-top:16px;font-weight:800;font-size:16px;background:rgba(255,255,255,.85);color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;box-shadow:0 3px 10px rgba(36,32,74,.15)}
+
+/* Playable tastes of two games, in place of the hero picture */
+.play{width:min(100%,400px);margin:0 auto;border-radius:34px;overflow:hidden;color:#fff;background:linear-gradient(#1b1a4b,#39318a 70%,#3f6b4a 70%,#2f5a3d);box-shadow:0 18px 40px rgba(36,32,74,.38);border:5px solid #24204a;position:relative;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.play.pairs{background:linear-gradient(#3a2a6e,#7b3f8f 30%,#d9577f 56%,#ff9a5a 74%,#4a2a63 74%,#3a2050)}
+.play button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+.play button:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:12px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 10px 0}
+.pick button{min-height:46px;border-radius:99px;background:rgba(255,255,255,.16);font:800 18px/1 "Baloo 2",sans-serif}
+.pick [aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.play .tip{text-align:center;font-weight:800;font-size:16px;line-height:1.3;min-height:2.6em;display:grid;place-items:center;padding:8px 18px 0}
+.stage{height:272px;display:grid;grid-template-columns:100%;place-items:center;padding:0 14px}
+.tubes{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,3vw,14px);padding-top:26px}
+.tubes .tube{position:relative;width:clamp(40px,12vw,50px);height:172px;border:4px solid #e8e4ff;border-top:0;border-radius:6px 6px 26px 26px;overflow:hidden;display:flex;flex-direction:column-reverse;background:rgba(255,255,255,.1);transition:transform .32s ease-in-out}
+.tubes .tube::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:#e8e4ff;z-index:1}
+.tubes .tube::after{content:"";position:absolute;left:18%;top:12%;width:12%;height:60%;border-radius:8px;background:rgba(255,255,255,.3)}
+.tube i{display:block;flex:none;height:38px}
+.tube .in-pour{animation:fill .3s ease-out}
+@keyframes fill{from{height:0}}
+.tubes .tube.sel{transform:translateY(-18px);border-color:var(--sun)}
+.tubes .tube.full{border-color:#fff3b0;box-shadow:0 0 18px rgba(255,220,120,.65)}
+.cards{display:grid;gap:8px;width:100%;max-width:282px;grid-template-columns:repeat(3,1fr)}
+.cards.n8,.cards.n12{grid-template-columns:repeat(4,1fr);max-width:328px}.cards.n10{grid-template-columns:repeat(5,1fr);max-width:none}
+.card{height:112px;perspective:600px}.n10 .card{height:92px}.n12 .card{height:82px}
+.card span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.card.up span{transform:rotateY(180deg)}
+.card i{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;box-shadow:0 4px 0 rgba(43,33,64,.3)}
+.card .back{background:#3d2f7a;border:3px solid #ffd27a}.card .back svg{width:50%}
+.card .front{background:#fff8ef;border:3px solid #fff;transform:rotateY(180deg)}.card .front svg{width:min(86%,78px)}
+.card.got .front{border-color:#7ee081;box-shadow:0 0 0 2px #7ee081}
+.acts{display:flex;justify-content:center;gap:8px;min-height:44px}
+.acts button{min-height:44px;padding:0 18px;border-radius:99px;background:rgba(20,14,50,.55);font-weight:800;font-size:16px}
+.acts button:disabled{opacity:.45}.acts [hidden]{display:none}
+.crits{display:flex;justify-content:space-around;align-items:flex-end;padding:22px 20px 14px}
+.crits img{height:58px;width:auto;pointer-events:none}
+.crits .hop{animation:hop .6s ease-out}.crits .spin{animation:spin .75s ease-out}
+@keyframes hop{40%{transform:translateY(-34px) scale(1.05,.97)}80%{transform:scale(1.1,.9)}}
+@keyframes spin{50%{transform:translateY(-44px) rotate(200deg)}100%{transform:rotate(360deg)}}
+.top .play{margin-bottom:30px}
+.top .txt{padding-bottom:6px}
+.facts{padding-top:30px}
+@media (min-width:820px){.top .in{grid-template-columns:1fr 400px;gap:48px;align-items:center}.top .play{margin-bottom:48px}.top .txt{padding-bottom:48px}.facts{padding-top:34px}}
+@media (prefers-reduced-motion:reduce){.tubes .tube,.card span{transition-duration:.01s}.tube .in-pour,.crits .hop,.crits .spin{animation:none}}
