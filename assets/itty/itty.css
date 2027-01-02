@@ -106,7 +106,7 @@ footer a{color:#fff}
 .play button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 .play button:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
 .pick{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:6px 6px 10px}
-.pick button{min-height:52px;border-radius:18px;background:rgba(255,255,255,.14);font:800 clamp(14px,4vw,16px)/1.1 "Baloo 2",sans-serif}
+.pick button{min-height:52px;padding:0 8px;border-radius:18px;background:rgba(255,255,255,.14);font:800 clamp(14px,4vw,16px)/1.1 "Baloo 2",sans-serif}
 .pick [aria-pressed=true]{background:var(--sun);color:var(--ink)}
 .screen{position:relative;height:clamp(440px,66vh,560px);height:clamp(440px,66svh,560px);border-radius:24px;overflow:hidden}
 .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
