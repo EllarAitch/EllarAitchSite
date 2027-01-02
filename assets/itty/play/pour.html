@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta name="robots" content="noindex"><script>/* The app's own game (Itty Critters 1.0), for a taste on the website. Nothing is saved. */(function(){var m={"tp_web_pp_seen":"1"};Object.defineProperty(window,"localStorage",{value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})})();window.TP={player:"web",diff:1,buddy:"bunny",sound:false,noFlash:false,hints:true};</script><style>@font-face{font-family:"Baloo 2";font-weight:400 800;src:url(../f/baloo2-var.woff2) format("woff2")}@font-face{font-family:Nunito;font-weight:200 1000;src:url(../f/nunito-var.woff2) format("woff2")}</style><style id="tp-kitcss">html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}textarea,input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}html.no-flash .tw,html.no-flash .critters .glow,html.no-flash .ff{animation:none!important}</style><script id="tp-kit">(function(){
+<!doctype html><html><head><meta name="robots" content="noindex"><script>/* The app's own game (Itty Critters 1.1), for a taste on the website. Nothing is saved. */(function(){var m={"tp_web_pp_seen":"1","tp_web_mem_seen":"1","tp_web_lt_seen":"1","tp_web_bl_seen":"1","tp_web_bl_crit_seen":"1","tp_web_bl_fill_seen":"1","tp_web_bl_go_seen":"1"};Object.defineProperty(window,"localStorage",{value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})})();window.TP={player:"web",diff:1,buddy:"bunny",sound:false,noFlash:false,hints:true};</script><style>@font-face{font-family:"Baloo 2";font-weight:400 800;src:url(../f/baloo2-var.woff2) format("woff2")}@font-face{font-family:Nunito;font-weight:200 1000;src:url(../f/nunito-var.woff2) format("woff2")}</style><style id="tp-kitcss">html,body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}textarea,input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}html.no-flash .tw,html.no-flash .critters .glow,html.no-flash .ff{animation:none!important}</style><script id="tp-kit">(function(){
 /* Sound that survives leaving the app. The iPhone puts web sound on hold ("interrupted") when you leave,
    and a drag doesn't count as a tap to wake it. Every sound engine is made through TPA(): any tap wakes
    engines that aren't running, and the first sound after coming back (or one stuck for 3 taps) gets a fresh engine. */
@@ -28,7 +28,7 @@ var last=0;document.addEventListener('touchend',function(e){var now=Date.now(),q
   for(var el=e.target;el&&el.nodeType===1;el=el.parentNode){if(el.onclick||/^(BUTTON|A|LABEL|TEXTAREA|INPUT|SELECT)$/.test(el.tagName))return}
   e.preventDefault()},{passive:false});
 if(window.TP&&TP.noFlash)document.documentElement.classList.add('no-flash');
-})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>.pp-row>:not(button){display:none}</style></head><body>
+})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Pour Pals</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -74,7 +74,7 @@ h1{font-family:var(--display);font-weight:800;font-size:1.7rem;margin:0;line-hei
 .btn:focus-visible,.tube:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .hint{font-size:.8rem;color:var(--muted);margin:0;min-height:1.2em;flex:1;min-width:0}
 .pp-row{display:flex;align-items:center;gap:10px;margin-top:10px}
-.app{--tpk-title:#ffcf5a;--tpk-shadow:#b8572f;--tpk-chip:rgba(255,255,255,.16);--tpk-track:rgba(255,255,255,.18)}
+.app{--tpk-title:#ffcf5a;--tpk-shadow:#b8572f;--tpk-chip:rgba(255,255,255,.16);--tpk-track:rgba(255,255,255,.6)}
 body{--tpk-head:#5b4fc4}
 
 #board{position:relative;flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
@@ -82,24 +82,39 @@ body{--tpk-head:#5b4fc4}
 .tube{position:relative;background:none;border:0;padding:0;cursor:pointer;width:var(--tw);
   transition:transform .28s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 0;z-index:1}
 .tube.sel{transform:translateY(-16px)}
-.tube.pouring{z-index:6;transition:transform .32s ease-in-out}
+.tube.pouring{z-index:6;transition:none;will-change:transform}
+.wet{position:absolute;inset:0}.wet i{position:absolute;inset:0}
+.glass.iswet .liquid{visibility:hidden}
+.tube.held{z-index:7;transition:none;cursor:grabbing;will-change:transform}
+.tube.held .glass{box-shadow:0 14px 22px rgba(8,6,30,.4)}
+.tube.ready{transform:scale(1.07)}
+.tube.ready .glass{border-color:var(--accent);box-shadow:0 0 20px rgba(255,207,90,.6)}
+.tube.no{animation:noShake .36s ease-in-out}
+@keyframes noShake{20%{translate:-6px 0}45%{translate:6px 0}70%{translate:-4px 0}90%{translate:3px 0}}
 .glass{position:relative;width:var(--tw);height:calc(var(--seg)*4 + var(--seg)*.45);box-sizing:border-box;
   border:3px solid var(--line);border-top-width:0;border-radius:4px 4px calc(var(--tw)/2) calc(var(--tw)/2);
-  background:rgba(255,255,255,.07);overflow:hidden}
-.glass::before{content:"";position:absolute;left:-7px;right:-7px;top:0;height:5px;border-radius:4px;background:var(--line);z-index:3}
-.glass::after{content:"";position:absolute;left:18%;top:12%;width:12%;height:60%;border-radius:8px;background:rgba(255,255,255,.28);z-index:2}
+  background:rgba(255,255,255,.07);overflow:hidden;pointer-events:none} /* the tube takes the touch: its liquid is redrawn mid-press */
+.glass{box-shadow:0 12px 16px rgba(8,6,30,.38)}
+/* the round mouth of the tube, and the light wrapping round the glass */
+.tube::before{content:"";position:absolute;left:-2px;right:-2px;top:calc(var(--tw)*-.1);height:calc(var(--tw)*.22);border-radius:50%;border:3px solid var(--line);
+  background:linear-gradient(180deg,rgba(12,10,44,.55),rgba(160,170,240,.18));z-index:3;pointer-events:none;box-sizing:border-box}
+.glass::after{content:"";position:absolute;inset:0;z-index:2;
+  background:linear-gradient(90deg,rgba(255,255,255,.62),rgba(255,255,255,.62)) 20% 42%/9% 58% no-repeat,
+    linear-gradient(90deg,rgba(14,8,48,.42) 0%,rgba(14,8,48,.1) 14%,rgba(255,255,255,.3) 24%,rgba(255,255,255,.1) 40%,rgba(255,255,255,0) 56%,rgba(14,8,48,.14) 76%,rgba(14,8,48,.46) 96%,rgba(255,255,255,.3) 100%)}
 .liquid{position:absolute;inset:auto 0 0 0;display:flex;flex-direction:column-reverse}
-.seg{height:var(--seg);transition:height .3s ease;flex:none}
-.glass.hint{animation:hintShake 1.1s ease-in-out both}
-@keyframes hintShake{0%{transform:translateY(0)}15%{transform:translateY(-16px) rotate(0)}
-  27%{transform:translateY(-16px) rotate(-7deg)}39%{transform:translateY(-16px) rotate(7deg)}
-  51%{transform:translateY(-16px) rotate(-7deg)}63%{transform:translateY(-16px) rotate(7deg)}
-  75%{transform:translateY(-16px) rotate(0)}100%{transform:translateY(0)}}
+.seg{position:relative;height:var(--seg);transition:height .3s ease;flex:none}
+/* Seen a little from above: each colour curves down at the front, and the top one shows its round surface. */
+.seg:not(:first-child)::before{content:"";position:absolute;left:0;right:0;bottom:calc(var(--tw)*-.065);height:calc(var(--tw)*.13);border-radius:50%;background:inherit}
+.seg:last-child::after,.wet b{content:"";position:absolute;left:0;right:0;top:calc(var(--tw)*-.085);height:calc(var(--tw)*.17);border-radius:50%;background:inherit;box-shadow:inset 0 0 0 99px rgba(255,255,255,.34)}
+.wet b{right:auto;top:0;transform-origin:0 0}
+/* Nudges move the whole tube, rim and all. They use translate and rotate so they add to the tube's own position. */
+.tube.hint{animation:hintShake 1.1s ease-in-out both}
+@keyframes hintShake{0%,100%{translate:0 0;rotate:0deg}15%,75%{translate:0 -16px;rotate:0deg}27%,51%{translate:0 -16px;rotate:-5deg}39%,63%{translate:0 -16px;rotate:5deg}}
 .tube.done .glass{border-color:#fff3b0;box-shadow:0 0 18px rgba(255,220,120,.6)}
 .tube.done::after{content:"★";position:absolute;left:50%;top:-30px;transform:translateX(-50%);color:var(--accent);
   font-size:20px;animation:pop .5s ease}
 @keyframes pop{0%{transform:translateX(-50%) scale(0)}70%{transform:translateX(-50%) scale(1.4)}100%{transform:translateX(-50%) scale(1)}}
-.stream{position:absolute;width:7px;border-radius:4px;z-index:5;height:0;transition:height .14s linear,opacity .2s}
+.stream{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:8}
 .float{position:absolute;z-index:8;font:800 1.3rem var(--display);color:var(--accent);text-shadow:0 2px 0 #7a3a12;
   pointer-events:none;animation:rise 1.1s ease-out forwards}
 @keyframes rise{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-60px);opacity:0}}
@@ -117,7 +132,7 @@ body{--tpk-head:#5b4fc4}
 .btn.danger{background:rgba(255,90,110,.16);border-color:#ff7a8c;color:#ffd0d6}
 .rules{text-align:left;margin:12px 0 0;padding-left:20px;color:var(--ink);line-height:1.45;font-size:.92rem;display:grid;gap:6px}
 .unlock{color:#9be15d!important;font-weight:800}
-@media (prefers-reduced-motion:reduce){.glass.hint{animation:none;outline:3px dashed var(--accent);outline-offset:4px}.tube,.seg,.stream{transition-duration:.01s}.float,.tube.done::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.tube.no{animation:none}.tube.hint{animation:none}.tube.hint .glass{outline:3px dashed var(--accent);outline-offset:4px}.tube,.seg{transition-duration:.01s}.float,.tube.done::after{animation:none}}
 </style>
 
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -125,7 +140,7 @@ body{--tpk-head:#5b4fc4}
 <div id="rot"><div class="phone"></div><h2>Turn your phone upright</h2><p>Pour Pals plays in portrait.</p></div>
 <div class="app">
   <div id="tpk"></div>
-  <div class="pp-row"><button class="btn" id="undo">↶ Undo (5)</button><p class="hint" id="hint">Tap or swipe from one tube to another to pour.</p></div>
+  <div class="pp-row"><button class="btn" id="undo"></button><p class="hint" id="hint">Hold a tube, drag it to another and let go to pour. Tapping works too.</p></div>
   <div id="board"></div>
   <div class="meadow"></div>
 </div>
@@ -457,6 +472,67 @@ function drawKangaroo(s,b){
   return {celebrate,scare,resize,cancelDrag};
 };
 </script>
+<script>/* The strip of ground the critters live on: two hills, blades of grass and a few Australian natives.
+   Little Trails has its own copy, with one look for each of its worlds. */
+window.Garden=(()=>{
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function circ(c,x,y,r){c.beginPath();c.arc(x,y,Math.max(0,r),0,Math.PI*2)}
+function ell(c,x,y,rx,ry,rot=0){c.beginPath();c.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),rot,0,Math.PI*2)}
+function blossom(c,x,y,r,col){
+  c.fillStyle=col;
+  for(let i=0;i<5;i++){const a=i*Math.PI*2/5;circ(c,x+Math.cos(a)*r*.7,y+Math.sin(a)*r*.7,r*.55);c.fill()}
+  c.fillStyle='#ffd23a';circ(c,x,y,r*.45);c.fill();
+}
+function stem(c,x,y,x2,y2,w,col){c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x,(y+y2)/2,x2,y2);c.stroke()}
+function leaf(c,x,y,l,a,col){c.save();c.translate(x,y);c.rotate(a);c.fillStyle=col;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(l*.5,-l*.28,l,0);c.quadraticCurveTo(l*.5,l*.28,0,0);c.fill();c.restore()}
+function tuft(c,x,y,s,col,R){c.fillStyle=col;const n=5;for(let i=0;i<n;i++){const a=(i-(n-1)/2)*.34+(R()-.5)*.2,l=s*(.65+R()*.45)*(1-Math.abs(i-2)*.12),bx=x+(i-2)*s*.12;
+  c.beginPath();c.moveTo(bx-s*.07,y);c.quadraticCurveTo(bx+Math.sin(a)*l*.35,y-l*.6,bx+Math.sin(a)*l,y-Math.cos(a)*l);c.quadraticCurveTo(bx+Math.sin(a)*l*.45+s*.06,y-l*.5,bx+s*.07,y);c.fill()}}
+const PLANT={
+  /* red and green kangaroo paw */
+  paw(c,x,y,s){for(const[d,h]of[[-.16,.82],[.14,1]]){const tx=x+d*s*1.5,ty=y-h*s;stem(c,x,y,tx,ty,s*.055,'#a8323a');
+    for(let i=0;i<4;i++){const a=-2.35+i*.52;leaf(c,tx,ty+s*.03,s*.27,a,i%2?'#e2433f':'#c92f3a');const ex=tx+Math.cos(a)*s*.26,ey=ty+s*.03+Math.sin(a)*s*.26;c.fillStyle='#8fd05a';circ(c,ex,ey,s*.05);c.fill()}}
+    for(const a of[-2.5,-2,-1.1,-.6])leaf(c,x,y,s*.42,a,'#4f9a45')},
+  /* golden wattle */
+  wattle(c,x,y,s){stem(c,x,y,x+s*.1,y-s*.85,s*.05,'#6d8a3f');for(const[a,b,r]of[[-.7,.35,0],[-2.5,.45,0],[-.9,.62,0],[-2.3,.7,0]])leaf(c,x+s*.04,y-s*b,s*.36,a,'#6fa55a');
+    for(const[a,b]of[[-.16,.5],[.24,.56],[-.2,.72],[.02,.66],[.3,.76],[.1,.9],[-.08,.86]]){const px=x+a*s,py=y-b*s;c.fillStyle='#f0ab14';circ(c,px,py+s*.015,s*.095);c.fill();c.fillStyle='#ffd63d';circ(c,px,py-s*.01,s*.085);c.fill();c.fillStyle='#fff0a0';circ(c,px-s*.025,py-s*.035,s*.028);c.fill()}},
+  /* bottlebrush */
+  brush(c,x,y,s){stem(c,x,y,x,y-s*.5,s*.055,'#7a5a3a');for(const[a,b]of[[-.5,.2],[-2.6,.28],[-.6,.4],[-2.5,.46]])leaf(c,x,y-s*b,s*.34,a,'#5b9a4c');
+    c.strokeStyle='#e03a48';c.lineWidth=s*.035;c.lineCap='round';c.beginPath();for(let i=0;i<9;i++){const yy=y-s*(.46+i*.06),w=s*(.17-Math.abs(i-4)*.011);for(const d of[-1,1]){c.moveTo(x,yy);c.lineTo(x+d*w,yy-s*.05)}}c.stroke();
+    c.fillStyle='#ffd84a';for(let i=0;i<9;i++)for(const d of[-1,1]){circ(c,x+d*s*(.18-Math.abs(i-4)*.011),y-s*(.515+i*.06),s*.02);c.fill()}},
+  /* flannel flower */
+  flannel(c,x,y,s){stem(c,x,y,x,y-s*.62,s*.05,'#7f9a6a');leaf(c,x,y-s*.2,s*.3,-.6,'#9dbb8a');leaf(c,x,y-s*.3,s*.3,-2.5,'#9dbb8a');
+    for(let i=0;i<9;i++)leaf(c,x,y-s*.68,s*.27,i*Math.PI*2/9,i%2?'#fffdf4':'#f1ecd9');c.fillStyle='#b9cf8a';circ(c,x,y-s*.68,s*.085);c.fill()},
+  /* banksia */
+  banksia(c,x,y,s){stem(c,x,y,x,y-s*.4,s*.07,'#7a5a3a');for(const a of[-.35,-.9,-2.25,-2.8])leaf(c,x,y-s*.36,s*.4,a,'#5c8a4a');
+    c.fillStyle='#d9821f';rr(c,x-s*.14,y-s*.92,s*.28,s*.55,s*.14);c.fill();c.fillStyle='#ffc247';for(let r=0;r<6;r++)for(let k=-1;k<2;k++){circ(c,x+k*s*.085+(r%2?s*.03:-s*.01),y-s*(.44+r*.078),s*.032);c.fill()}},
+  /* pigface, the pink beach flower */
+  pigface(c,x,y,s){for(const a of[-.25,-.7,-2.45,-2.9])leaf(c,x,y,s*.5,a,'#7fb06a');for(let i=0;i<12;i++)leaf(c,x,y-s*.34,s*.3,i*Math.PI/6,i%2?'#f25fb0':'#d93f97');c.fillStyle='#fff2b0';circ(c,x,y-s*.34,s*.1);c.fill()},
+  shell(c,x,y,s){c.fillStyle='#ffb7a0';c.beginPath();c.moveTo(x,y);for(let i=0;i<=6;i++){const a=Math.PI+.35+i*(Math.PI-.7)/6;c.lineTo(x+Math.cos(a)*s*.34,y+Math.sin(a)*s*.34)}c.closePath();c.fill();c.strokeStyle='#e88a74';c.lineWidth=s*.03;c.beginPath();for(let i=1;i<6;i++){const a=Math.PI+.35+i*(Math.PI-.7)/6;c.moveTo(x,y);c.lineTo(x+Math.cos(a)*s*.3,y+Math.sin(a)*s*.3)}c.stroke()},
+  /* snow gum sprig with red berries */
+  sprig(c,x,y,s){stem(c,x,y,x+s*.08,y-s*.75,s*.05,'#8a7a6a');for(const[a,b]of[[-.5,.25],[-2.5,.35],[-.6,.5],[-2.4,.58],[-1.3,.74]])leaf(c,x+s*.04,y-s*b,s*.34,a,'#8fb5a4');for(const[a,b]of[[.14,.34],[-.12,.5],[.16,.62]]){c.fillStyle='#f0526b';circ(c,x+a*s,y-b*s,s*.06);c.fill()}},
+  toadstool(c,x,y,s){c.fillStyle='#fff3dc';rr(c,x-s*.08,y-s*.32,s*.16,s*.32,s*.06);c.fill();c.fillStyle='#e8433a';c.beginPath();c.ellipse(x,y-s*.28,s*.28,s*.24,0,Math.PI,0);c.fill();c.fillStyle='#fff';for(const[a,b]of[[-.13,.36],[.03,.45],[.15,.35]]){circ(c,x+a*s,y-b*s,s*.04);c.fill()}}
+};
+const LOOK={
+  night:{back:['#35675a','#264c48'],front:['#438560','#23523f'],blade:['#3b7558','#4d9468','#68b57f'],kinds:['paw','flannel','wattle','banksia'],tint:'rgba(28,30,104,.3)'},
+  sunset:{back:['#844a8c','#5a2f6e'],front:['#5f3779','#36204c'],blade:['#6b3d83','#82509a','#9c68b0'],kinds:['brush','wattle','paw','flannel'],tint:'rgba(104,34,110,.24)'},
+  dawn:{back:['#a9df9a','#8acb86'],front:['#80cc7c','#4fa35c'],blade:['#62b566','#80cb7a','#aee39c'],kinds:['wattle','pigface','flannel','brush'],tint:'rgba(255,170,150,.1)'}};
+/* The critters' feet rest 100 down from the top of the canvas. */
+return function(cv,w,h,dpr,look){
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  const c=cv.getContext('2d'),R=rng(look.length*77+5),F=LOOK[look];c.setTransform(dpr,0,0,dpr,0,0);
+  const far=x=>64+Math.sin(x/w*5.2+.6)*9,near=x=>88+Math.sin(x/w*4.1+3.4)*7;
+  const hill=(f,cols)=>{const g=c.createLinearGradient(0,f(0)-10,0,h);g.addColorStop(0,cols[0]);g.addColorStop(1,cols[1]);c.fillStyle=g;c.beginPath();c.moveTo(0,h);for(let x=0;x<=w+8;x+=8)c.lineTo(x,f(x));c.lineTo(w,h);c.fill()};
+  const fringe=(f,sz)=>{for(let x=-4;x<w+6;x+=sz*(.55+R()*.5))tuft(c,x,f(x)+3,sz*(.7+R()*.5),F.blade[R()<.6?0:1],R)};
+  const n=Math.max(4,Math.round(w/88)),spots=[...Array(n)].map((_,i)=>(i+.2+R()*.6)*w/n);
+  fringe(far,8);hill(far,F.back);
+  spots.forEach((x,i)=>PLANT[F.kinds[i%F.kinds.length]](c,x,far(x)+7,(look==='dawn'?23:36)+R()*6));
+  fringe(near,10);hill(near,F.front);
+  for(let i=0;i<w/13;i++){const x=R()*w,y=near(x)+12+R()*Math.max(4,h-near(x)-12);tuft(c,x,y,7+R()*6,F.blade[2],R)}
+  for(let i=0;i<w/34;i++){const x=R()*w,y=near(x)+12+R()*Math.max(4,h-near(x)-18);c.fillStyle='rgba(20,20,40,.2)';ell(c,x,y+4,5,2);c.fill();blossom(c,x,y,3.4,['#ffffff','#ffd84a','#ff8fc0','#c9a2ff'][i%4])}
+  c.globalCompositeOperation='source-atop';c.fillStyle=F.tint;c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over';
+}})();
+</script>
 <script>/* Itty Critters shared frame: the same top bar, pause menu and cards in every game,
    so little ones always find Home, Pause and Next in the same places. Each game keeps its own look and scoring. */
 window.TPKit=function(o){
@@ -469,7 +545,7 @@ window.TPKit=function(o){
     box-shadow:0 4px 0 rgba(20,14,40,.28);cursor:pointer;padding:0}
   .tpk-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(20,14,40,.28)}
   .tpk-btn svg{width:24px;height:24px}
-  #tpk-home{background:transparent;overflow:hidden}
+  #tpk-home{overflow:visible}
   #tpk-home svg{width:100%;height:100%;display:block}
   .tpk-ic{display:inline-flex;vertical-align:middle;margin:-8px 10px -6px 0}.tpk-ic svg{width:32px;height:32px;display:block}
   .tpk-go .tpk-ic svg{width:34px;height:34px}
@@ -488,7 +564,7 @@ window.TPKit=function(o){
   .tpk-ov{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(30,22,50,.45);
     padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
   .tpk-ov[hidden]{display:none!important}
-  .tpk-card{background:#fff8ef;color:#2b2140;border-radius:28px;padding:22px 20px 18px;width:min(340px,100%);max-height:100%;overflow:auto;text-align:center;
+  .tpk-card{position:relative;background:#fff8ef;color:#2b2140;border-radius:28px;padding:22px 20px 18px;width:min(340px,100%);max-height:100%;overflow:auto;text-align:center;
     display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 0 rgba(20,14,40,.3);animation:tpkpop .35s cubic-bezier(.3,1.6,.5,1);
     font-family:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif}
   .tpk-card h2{margin:0;font-size:34px;line-height:1.05;font-weight:800;color:var(--tpk-head,#c2456f);text-wrap:balance}
@@ -500,16 +576,28 @@ window.TPKit=function(o){
     box-shadow:0 5px 0 #d99a12;cursor:pointer}
   .tpk-go:active{transform:translateY(3px);box-shadow:0 2px 0 #d99a12}
   .tpk-alt{border:2px solid #e2d6c2;border-radius:999px;background:#fff;color:#2b2140;font:700 18px/1 "Baloo 2",system-ui,sans-serif;padding:11px 16px 8px;cursor:pointer}
+  /* Picture buttons: the picture does the talking, the word underneath is a bonus for those who can read it. */
+  .tpk-big{align-self:center;width:150px;height:150px;border:0;border-radius:50%;background:#ffc93c;box-shadow:0 8px 0 #d99a12;cursor:pointer;display:grid;place-items:center;padding:0 0 0 12px;margin:10px 0 8px;animation:tpkbeat 1.5s ease-in-out infinite}
+  .tpk-big svg{width:92px;height:92px;display:block}.tpk-big:active{transform:translateY(5px);box-shadow:0 3px 0 #d99a12;animation:none}
+  @keyframes tpkbeat{50%{transform:scale(1.05)}}
+  .tpk-tiles{display:flex;justify-content:center;gap:12px}
+  .tpk-tile{flex:0 1 94px;min-width:0;border:0;border-radius:24px;background:#fff;color:#2b2140;box-shadow:0 5px 0 #e2d6c2;cursor:pointer;padding:10px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font:800 17px/1 "Baloo 2",system-ui,sans-serif}
+  .tpk-tile svg{width:58px;height:58px;display:block}.tpk-tile:active{transform:translateY(3px);box-shadow:0 2px 0 #e2d6c2}
+  .tpk-help{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;border-radius:50%;background:#efe4d2;color:#6a5d7c;font:800 23px/1 "Baloo 2",system-ui,sans-serif;padding:4px 0 0;cursor:pointer}
+  .tpk-big:focus-visible,.tpk-tile:focus-visible,.tpk-help:focus-visible{outline:3px solid #2b2140;outline-offset:3px}
   .tpk-alt.danger{border-color:#e9b3c2;color:#b2304f}
   .tpk-stars{display:flex;justify-content:center;gap:6px}.tpk-stars svg{width:54px;height:54px}.tpk-stars svg:nth-child(2){transform:translateY(-10px)}
   .tpk-stars .on{animation:tpkstar .5s cubic-bezier(.3,1.8,.5,1) both}.tpk-stars .on:nth-child(2){animation-delay:.15s}.tpk-stars .on:nth-child(3){animation-delay:.3s}
   .tpk-btn:focus-visible,.tpk-go:focus-visible,.tpk-alt:focus-visible{outline:3px solid #ffc93c;outline-offset:3px}
   @keyframes tpkpop{from{transform:scale(.85)}}@keyframes tpkstar{from{transform:scale(0) rotate(-40deg)}}
-  @media (prefers-reduced-motion:reduce){.tpk-card,.tpk-stars .on{animation:none}}`;
+  @media (prefers-reduced-motion:reduce){.tpk-card,.tpk-stars .on,.tpk-big{animation:none}}`;
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
   const ICON={
-    home:'<svg viewBox="2.6 2.6 34.8 34.8" aria-hidden="true"><defs><linearGradient id="tpkShade" x1="0" x2="1"><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#ff9a5a" stop-opacity=".55"/><stop offset=".58" stop-color="#d65a8c" stop-opacity=".45"/><stop offset=".7" stop-color="#1c2058" stop-opacity=".45"/><stop offset="1" stop-color="#141848" stop-opacity=".55"/></linearGradient><clipPath id="tpkBall"><circle cx="20" cy="20" r="17"/></clipPath></defs><g clip-path="url(#tpkBall)"><rect width="40" height="40" fill="#7fd0f0"/><g fill="#8fdc8a"><path d="M4 15Q7 8 14 7Q19 6 22 8Q20 11 17 12Q15 14 14 17Q12 19 9 17Q5 17 4 15Z"/><path d="M15 21Q19 20 21 24Q21 28 19 32Q17 36 16 40Q14 34 14 30Q13 25 15 21Z"/><path d="M28 16Q32 14 36 16Q39 20 36 25Q34 29 32 33Q30 28 29 25Q27 21 28 16Z"/></g><rect width="40" height="40" fill="url(#tpkShade)"/></g><circle cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-width=".7"/><ellipse cx="13" cy="10" rx="5" ry="2" fill="rgba(255,255,255,.45)" transform="rotate(-30 13 10)"/><g transform="translate(20 20.6) scale(1.22) translate(-20 -20.4)" stroke="#2b2140" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12.2 20.4L20 13.2L27.8 20.4" fill="none"/><path d="M14.4 18.6V27.2H25.6V18.6L20 13.6Z" fill="#fff8ef"/><path d="M18.3 27.2V22.6H21.7V27.2" fill="#2b2140"/></g></svg>',
+    go:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.6v16.8L20.4 12z" fill="#2b2140" stroke="#2b2140" stroke-width="2.6" stroke-linejoin="round"/></svg>',
+    again:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#ff8fb3"/><path d="M35 20A12.5 12.5 0 1 0 36.4 27" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M37.5 10.5V22H26z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>',
+    games:'<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#2b2140" stroke-width="2"><rect x="3" y="9" width="21" height="28" rx="5" fill="#6fd06a" transform="rotate(-14 13 23)"/><rect x="24" y="9" width="21" height="28" rx="5" fill="#5ab8f5" transform="rotate(14 35 23)"/><rect x="13" y="7" width="22" height="31" rx="5" fill="#fff8ef"/></g><g fill="#ff7fa3"><rect x="16.5" y="13" width="7" height="7" rx="2"/><rect x="24.5" y="13" width="7" height="7" rx="2" fill="#ffcf3f"/><rect x="16.5" y="21" width="7" height="7" rx="2" fill="#ffcf3f"/><rect x="24.5" y="21" width="7" height="7" rx="2" fill="#a98bf0"/></g></svg>',
+    home:'<svg viewBox="0 0 100 100" style="overflow:visible" aria-hidden="true"><g transform="translate(8 3) scale(.84)"><defs><linearGradient id="tpkHw" x1="0" x2="1" y2=".6"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#ffe9c9"/><stop offset="1" stop-color="#e9bf94"/></linearGradient><linearGradient id="tpkHr" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#ff9a86"/><stop offset=".45" stop-color="#ff5a5f"/><stop offset="1" stop-color="#c92d4e"/></linearGradient><linearGradient id="tpkHd" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6bff"/><stop offset="1" stop-color="#5a36b8"/></linearGradient><radialGradient id="tpkHy" cx=".35" cy=".3"><stop offset="0" stop-color="#fffbd0"/><stop offset="1" stop-color="#ffc93c"/></radialGradient></defs><ellipse cx="50" cy="88" rx="36" ry="5" fill="#16204a" opacity=".3"/><path d="M66 18h11v22H66z" fill="#c92d4e"/><rect x="64" y="14" width="15" height="7" rx="3" fill="#ff8b7c"/><path d="M21 46h58v36a6 6 0 0 1-6 6H27a6 6 0 0 1-6-6z" fill="url(#tpkHw)"/><path d="M21 52h58v7Q50 50 21 59z" fill="#8a4a3a" opacity=".28"/><path d="M45.500 13.500Q50 9.500 54.500 13.500L90 45Q94 50 89 54Q85 57 81 54L50 28L19 54Q15 57 11 54Q6 50 10 45Z" fill="#a31f45"/><path d="M45.500 10.500Q50 6.500 54.500 10.500L90 42Q94 47 89 50.500Q85 53.500 81 50.500L50 24.500L19 50.500Q15 53.500 11 50.500Q6 47 10 42Z" fill="url(#tpkHr)"/><path d="M45 15.500L17 40.500" stroke="#fff" stroke-width="3.500" stroke-linecap="round" opacity=".6"/><path d="M50 27L75 48H25Z" fill="url(#tpkHw)"/><circle cx="50" cy="42.500" r="6" fill="url(#tpkHy)" stroke="#d98a4a" stroke-width="2"/><path d="M40 88V69a10 10 0 0 1 20 0v19z" fill="url(#tpkHd)"/><path d="M43.500 74v-5a6.500 6.500 0 0 1 5-6" stroke="#fff" stroke-width="2.200" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="55.500" cy="77" r="1.900" fill="#ffd85a"/><rect x="25" y="62" width="10" height="11" rx="2.500" fill="url(#tpkHy)" stroke="#d98a4a" stroke-width="1.800"/><rect x="65" y="62" width="10" height="11" rx="2.500" fill="url(#tpkHy)" stroke="#d98a4a" stroke-width="1.800"/></g></svg>',
     play:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2b2140"/><path d="M9.5 7.2v9.6l7.6-4.8z" fill="#ffc93c"/></svg>',
     restart:'<svg viewBox="0 0 24 24" fill="none" stroke="#2b2140" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
     pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/></svg>',
@@ -517,7 +605,7 @@ window.TPKit=function(o){
   };
   const STAR=on=>`<svg viewBox="0 0 24 24" ${on?'class="on"':''} aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5-4.9-4.5 6.6-.8z" fill="${on?'#ffc93c':'#e9e2d6'}" stroke="${on?'#d99a12':'#cfc6b6'}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 
-const ic=n=>`<span class="tpk-ic">${n==='home'?ICON.home.replace(/tpk(Shade|Ball)/g,'tpkm$1'):ICON[n]}</span>`;
+const ic=n=>`<span class="tpk-ic">${n==='home'?ICON.home.replace(/tpkH/g,'tpkmH'):ICON[n]}</span>`;
   const host=$(o.mount);
   host.className='tpk';
   host.innerHTML=`<div class="tpk-row">
@@ -539,31 +627,28 @@ const ic=n=>`<span class="tpk-ic">${n==='home'?ICON.home.replace(/tpk(Shade|Ball
   const SFX={tap:()=>tone(520,.08),good:()=>{tone(784,.1);tone(1046,.15,'triangle',.12,.08)},bad:()=>tone(220,.15,'sine',.1),
     win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.22,'triangle',.12,i*.11)),pour:()=>{tone(380,.12,'sine',.1);tone(300,.16,'sine',.08,.08)},soft:()=>tone(300,.2,'sine',.08)};
 
-  function show(html){card.innerHTML=html;ov.hidden=false;const f=card.querySelector('.tpk-go');if(f)setTimeout(()=>{try{f.focus({preventScroll:true})}catch(e){}},50)}
+  function show(html){card.innerHTML=html;ov.hidden=false;const f=card.querySelector('.tpk-big,.tpk-go');if(f)setTimeout(()=>{try{f.focus({preventScroll:true})}catch(e){}},50)}
   function hide(){ov.hidden=true}
   const on=(id,fn)=>{const e=$(id);if(e)e.onclick=()=>{SFX.tap();fn()}};
 
   function menu(){
     if(o.onPause)o.onPause();
-    show(`<h2>Paused</h2><p>${o.title} · Level ${lv}</p>
-      <button class="tpk-go" id="k-res">${ic('play')}Keep playing</button>
-      <button class="tpk-alt" id="k-rst">${ic('restart')}Restart this level</button>
-      <button class="tpk-alt" id="k-home">${ic('home')}Back to the planet</button>
-      <button class="tpk-alt" id="k-how">How to play</button>
-      <button class="tpk-alt danger" id="k-over">Start over from Level 1</button>`);
+    /* Play is the one big thing to press. Starting over from Level 1 isn't here: small fingers press everything, so it lives with the grown-ups. */
+    const tile=(id,pic,word,say)=>`<button class="tpk-tile" id="${id}" aria-label="${say}">${pic==='home'?ICON.home.replace(/tpkH/g,'tpkmH'):ICON[pic]}<span>${word}</span></button>`;
+    show(`<button class="tpk-help" id="k-how" aria-label="How to play">?</button>
+      <button class="tpk-big" id="k-res" aria-label="Keep playing">${ICON.go}</button>
+      <div class="tpk-tiles">${tile('k-rst','again','Again',o.again?o.again():'Restart this level')}${o.more?tile('k-more','games','Swap',o.more[0]):''}${tile('k-home','home','Home','Back to the planet')}</div>`);
+    if(o.more)on('k-more',()=>{hide();o.more[1]()});
     on('k-res',()=>{hide();o.onResume&&o.onResume()});
     on('k-rst',()=>{hide();o.onRestart()});
     on('k-home',()=>{hide();goHome()});
     on('k-how',()=>howto(menu));
-    on('k-over',()=>{show(`<h2>Start over?</h2><p>This goes back to Level 1 and sets your ${o.title} points back to 0.</p>
-      <button class="tpk-go" id="k-no">Keep my progress</button><button class="tpk-alt danger" id="k-yes">Yes, start over</button>`);
-      on('k-no',menu);on('k-yes',()=>{hide();o.onStartOver()})});
   }
   function howto(back){
-    show(`<h2>How to play</h2><ul>${o.howto.map(l=>`<li>${l}</li>`).join('')}</ul><button class="tpk-go" id="k-back">${back?'Back':'Play'}</button>`);
+    show(`<h2>How to play</h2><ul>${o.howto.map(l=>`<li>${l}</li>`).join('')}</ul><button class="tpk-go" id="k-back">${ic('play')}${back?'Back':'Play'}</button>`);
     on('k-back',()=>{if(back)back();else{hide();o.onResume&&o.onResume()}});
   }
-  let lv=1,lvExtra='';
+  let lv=1,lvExtra='',label='';
   /* Long level labels (e.g. "Level 10 · Autumn Woods") shrink to fit narrow phones instead of being cut off. */
   let meas=null;
   function fitChip(){const el=$('tpk-level');if(!el||!el.parentElement)return;
@@ -573,7 +658,7 @@ const ic=n=>`<span class="tpk-ic">${n==='home'?ICON.home.replace(/tpk(Shade|Ball
     const fit=txt=>{meas.textContent=txt;let fs=13;meas.style.fontSize=fs+'px';
       while(meas.getBoundingClientRect().width>room&&fs>10){fs-=.5;meas.style.fontSize=fs+'px'}
       return meas.getBoundingClientRect().width<=room?fs:0};
-    let txt='Level '+lv+(lvExtra?' · '+lvExtra:''),fs=fit(txt);
+    let txt=label||'Level '+lv+(lvExtra?' · '+lvExtra:''),fs=fit(txt)||(label?10:0);
     if(!fs&&lvExtra){txt='Level '+lv;fs=fit(txt)||10}   /* last resort: drop the world name rather than cut it off */
     el.textContent=txt;el.style.fontSize=fs&&fs<13?fs+'px':'';fitTitle()}
   let tmeas=null;
@@ -660,40 +745,42 @@ const ic=n=>`<span class="tpk-ic">${n==='home'?ICON.home.replace(/tpk(Shade|Ball
     return {setup(c){cfg=c},wrong(){wrong=true;lastAct=performance.now()},hide,
       on:()=>ON,showing:()=>!!spec};
   })();
-  const seenKey='tp_'+TP.player+'_'+o.key+'_seen';
+  const seenKey=()=>'tp_'+TP.player+'_'+o.key+'_seen';
   const api={
     sfx:n=>SFX[n]&&SFX[n](),tone,show,hide,hint,
     isOpen:()=>!ov.hidden,
-    setLevel(n,extra){lv=n;lvExtra=extra||'';const el=$('tpk-level');el.textContent='Level '+n+(extra?' · '+extra:'');fitChip()},
+    setLabel(t){label=t;fitChip()},
+    setLevel(n,extra){label='';lv=n;lvExtra=extra||'';const el=$('tpk-level');el.textContent='Level '+n+(extra?' · '+extra:'');fitChip()},
     setTotal(n){n=n||0;$('tpk-totaln').textContent=n>=10000?(n/1000).toFixed(n<100000?1:0).replace(/\.0$/,'')+'k':n.toLocaleString();$('tpk-total').setAttribute('aria-label',n.toLocaleString()+' total points');fitChip()},
     setBar(frac,text){frac=Math.max(0,Math.min(1,frac));$('tpk-fill').style.width=(frac*100)+'%';
       $('tpk-fill').style.backgroundColor=frac>.45?'#54c45e':frac>.2?'#ffc93c':'#ff6b6b';$('tpk-text').textContent=text},
     menu,
     /* First time a player opens a game: how to play, then Play. After that, straight into the game. */
-    start(go){let seen=false;try{seen=!!localStorage.getItem(seenKey)}catch(e){}
+    start(go){let seen=false;try{seen=!!localStorage.getItem(seenKey())}catch(e){}
       if(seen){go();return}
-      show(`<h2>${o.title}</h2><ul>${o.howto.map(l=>`<li>${l}</li>`).join('')}</ul><button class="tpk-go" id="k-go">Play</button>`);
-      on('k-go',()=>{try{localStorage.setItem(seenKey,'1')}catch(e){}hide();go()})},
-    welcome(go,restart){
-      show(`<h2>Welcome back!</h2><p>Level ${lv}. Everything is right where you left it.</p>
-        <button class="tpk-go" id="k-go">${ic('play')}Keep going</button><button class="tpk-alt" id="k-rst">${ic('restart')}Restart this level</button>
-        <button class="tpk-alt" id="k-home">${ic('home')}Back to the planet</button>`);
-      on('k-go',()=>{hide();go()});on('k-rst',()=>{hide();restart()});on('k-home',goHome)},
+      show(`<h2>${o.startTitle?o.startTitle():o.title}</h2><ul>${o.howto.map(l=>`<li>${l}</li>`).join('')}</ul><button class="tpk-go" id="k-go">${ic('play')}Play</button>`);
+      on('k-go',()=>{try{localStorage.setItem(seenKey(),'1')}catch(e){}hide();go()})},
+    /* Coming back to a half-finished level: straight into it, just as it was left. Nothing to read, nothing to press. */
+    welcome(go){go()},
     win({level,stars,points,detail,best,extra,onNext}){
       SFX.win();
       show(`<h2>Level ${level} done!</h2><div class="tpk-stars" aria-label="${stars} of 3 stars">${[1,2,3].map(n=>STAR(n<=stars)).join('')}</div>
         <div class="tpk-pts">+${points.toLocaleString()} points</div>
         ${detail?`<p>${detail}</p>`:''}${best?`<p class="tpk-best">${best}</p>`:''}${extra?`<p class="tpk-best">${extra}</p>`:''}
-        <button class="tpk-go" id="k-next">Next level</button>`);
+        <button class="tpk-go" id="k-next">${ic('play')}Next</button>`);
       on('k-next',()=>{hide();onNext()})},
     card(title,body,buttons){
-      show(`<h2>${title}</h2><p>${body}</p>${buttons.map((b,i)=>`<button class="${i?'tpk-alt':'tpk-go'}" id="k-b${i}">${b[0]}</button>`).join('')}`);
+      show(`<h2>${title}</h2><p>${body}</p>${buttons.map((b,i)=>`<button class="${i?'tpk-alt':'tpk-go'}" id="k-b${i}">${b[2]?ic(b[2]):''}${b[0]}</button>`).join('')}`);
       buttons.forEach((b,i)=>on('k-b'+i,()=>{hide();b[1]()}))}
   };
   function goHome(){o.onHome&&o.onHome();try{parent.postMessage({tp:'home'},'*')}catch(e){}}
   $('tpk-home').onclick=()=>{SFX.tap();goHome()};
   $('tpk-pause').onclick=()=>{SFX.tap();if(ov.hidden)menu()};
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&ov.hidden&&(!o.canPause||o.canPause()))menu()});
+  /* Leaving the app stops the clock quietly; coming back starts it again. No menu in the way. */
+  let away=false;
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){if(ov.hidden&&(!o.canPause||o.canPause())){away=true;o.onPause&&o.onPause()}}
+    else if(away){away=false;if(ov.hidden&&o.onResume)o.onResume()}});
   return api;
 };
 </script>
@@ -706,13 +793,12 @@ const PATTERNS=["", "", "", "", "radial-gradient(circle,rgba(255,255,255,.55) 22
 const segBg=c=>(PATTERNS[c]?PATTERNS[c]+',':'')+COLORS[c];
 const CAP=4, UNDOS=5, DECAY=0.20;
 const kit=TPKit({mount:'tpk',title:'Pour Pals',key:'pp',
-  howto:['Tap a tube, then tap where to pour. Or swipe from one tube to another.','Colour can only go on the same colour, or into an empty tube.','Fill every tube with one colour to finish the level.','Bigger stacks of one colour earn more points.','Every minute your level points drop by 20%, so be quick!','Tap a critter to make it flip, or drag it onto a tube.'],
-  onPause:()=>{if(!S)return;S.paused=true;S.sel=-1;render();save()},onResume:()=>resume(),onRestart:()=>restart(),onStartOver:()=>startLevel(1,0),
+  howto:['Hold a tube, drag it where you want to pour, then let go. Or tap one tube, then the other.','Colour can only go on the same colour, or into an empty tube.','Fill every tube with one colour to finish the level.','Bigger stacks of one colour earn more points.','Every minute your level points drop by 20%, so be quick!','Tap a critter to make it flip, or drag it onto a tube.'],
+  onPause:()=>{if(!S)return;S.paused=true;S.sel=-1;letGo();render();save()},onResume:()=>resume(),onRestart:()=>restart(),onStartOver:()=>startLevel(1,0),
   onHome:()=>save(),canPause:()=>S&&!S.over});
 const $=id=>document.getElementById(id);
 const board=$('board');
 let S;           // game state
-let busy=false;
 
 function load(){try{return JSON.parse(localStorage.getItem(TPK))||{}}catch(e){return {}}}
 // Saves the whole board mid-level, so closing the app and coming back resumes exactly where you were.
@@ -770,8 +856,8 @@ function startLevel(level,total,layout){
   const tubes=layout?layout.map(t=>t.slice()):makeLevel(level);
   S={level,total,tubes,start:tubes.map(t=>t.slice()),sel:-1,hist:[],undos:UNDOS,pts:0,
      best:potential(tubes),elapsed:0,decays:0,over:false,paused:false};
-  kit.hide();busy=false;
-  layoutBoard();render();save();
+  kit.hide();
+  layoutBoard();buildTubes();render();save();
 }
 
 /* ---------- rendering ---------- */
@@ -788,52 +874,168 @@ function layoutBoard(){
   let seg=tw*0.72;
   const need=rows*(seg*4.45)+(rows-1)*36+30;
   if(need>H){seg*=H/need;tw=Math.min(tw,seg/0.72)}
+  TW=tw;SEG=seg;
   board.style.setProperty('--tw',tw.toFixed(1)+'px');
   board.style.setProperty('--seg',seg.toFixed(1)+'px');
   board.style.setProperty('--gap',gap.toFixed(1)+'px');
   board.style.maxWidth=(per*tw+(per-1)*gap+2)+'px';board.style.margin='0 auto';board.style.width='100%';
 }
-function render(){
-  board.querySelectorAll('.tube').forEach(e=>e.remove());
+/* The tube elements live for the whole level, so lifting, carrying and setting down can glide instead of jumping.
+   Game state (S.tubes) changes the moment a pour starts; the pictures catch up. flow[i] is the last animation touching
+   tube i and pend[i] counts the ones still to finish, so a quick child is never told to wait. */
+let TW=50,SEG=36,flow=[],pend=[],active=0,gest=null;
+function buildTubes(){
+  letGo();board.querySelectorAll('.tube,.stream').forEach(e=>e.remove());
+  active=0;flow=S.tubes.map(()=>Promise.resolve());pend=S.tubes.map(()=>0);
   tubeEls=S.tubes.map((t,i)=>{
-    const b=document.createElement('button');
-    b.className='tube'+(i===S.sel?' sel':'')+(isDone(t)?' done':'');
-    b.setAttribute('aria-label',`Tube ${i+1}, ${t.length} of 4 full`);
-    b.innerHTML='<div class="glass"><div class="liquid">'+t.map(c=>`<div class="seg" style="background:${segBg(c)}"></div>`).join('')+'</div></div>';
+    const b=document.createElement('button');b.className='tube';
+    b.innerHTML='<div class="glass"><div class="liquid"></div></div>';
     b.onclick=e=>{if(e.detail===0)tap(i)}; // keyboard; touch and mouse go through the gesture handler below
     board.appendChild(b);return b;
   });
-  kit.setLevel(S.level);kit.setTotal(S.total);
-  $('undo').textContent=`↶ Undo (${S.undos})`;
-  $('undo').disabled=!S.hist.length||!S.undos||busy;
 }
-/* Taps and swipes both work. Every tube the finger passes over is noted:
-   one tube touched = a tap on it; several = pour from the first into the last, whichever direction. */
-function tubeAt(x,y){
-  let best=-1,bd=1e9;
-  tubeEls.forEach((el,i)=>{const r=el.getBoundingClientRect();
-    if(x>=r.left-10&&x<=r.right+10&&y>=r.top-34&&y<=r.bottom+20){const d=Math.abs(x-(r.left+r.width/2));if(d<bd){bd=d;best=i}}});
+function syncTube(i){
+  const el=tubeEls[i],t=S.tubes[i];
+  el.classList.toggle('sel',i===S.sel||!!gest&&gest.i===i);
+  if(pend[i])return;
+  el.classList.toggle('done',isDone(t));
+  el.setAttribute('aria-label',`Tube ${i+1}, ${t.length} of 4 full`);
+  if(el._k!==t.join()){el._k=t.join();el._show=t.slice();el.querySelector('.liquid').innerHTML=t.map(c=>`<div class="seg" style="background:${segBg(c)}"></div>`).join('')}
+}
+/* Drawn, because the arrow character looks different on every phone. */
+const UNDO='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M9 4L4 9l5 5"/><path d="M4.500 9H14a6 6 0 0 1 0 12h-3"/></svg>';
+function render(){
+  tubeEls.forEach((_,i)=>syncTube(i));
+  kit.setLevel(S.level);kit.setTotal(S.total);
+  $('undo').innerHTML=UNDO+`Undo (${S.undos})`;
+  $('undo').disabled=!S.hist.length||!S.undos||active>0;
+}
+/* ---------- liquid ----------
+   While a tube is moving, its colours are drawn as real liquid: each layer stays level with the ground however far the tube
+   tips, and keeps its volume. Every layer is a full-size block cut to shape, lower ones in front, so there are no seams. */
+function glassShape(){const w=TW-6,h=SEG*4.45-3,r=w/2,p=[[0,0],[w,0]];
+  for(let i=0;i<=14;i++){const a=Math.PI*i/14;p.push([r+r*Math.cos(a),h-r+r*Math.sin(a)])}return p}
+/* The part of the glass at least c "down", where down is measured against gravity for a tube tipped by a degrees. */
+function below(P,a,c){const gx=Math.sin(a),gy=Math.cos(a),o=[];
+  for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length],da=A[0]*gx+A[1]*gy-c,db=B[0]*gx+B[1]*gy-c;
+    if(da>=0)o.push(A);if(da>=0!==db>=0){const k=da/(da-db);o.push([A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k])}}return o}
+function area(P){let s=0;for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length];s+=A[0]*B[1]-B[0]*A[1]}return Math.abs(s/2)}
+const volume=(P,units)=>area(below(P,0,SEG*4.45-3-units*SEG));
+function level(P,a,vol){let lo=-400,hi=400;for(let i=0;i<20;i++){const m=(lo+hi)/2;area(below(P,a,m))>vol?lo=m:hi=m}
+  const c=(lo+hi)/2,q=below(P,a,c),gx=Math.sin(a),gy=Math.cos(a);
+  q.cut=q.map((p,i)=>i).filter(i=>Math.abs(q[i][0]*gx+q[i][1]*gy-c)<.02);return q}
+/* The front edge of a surface bows towards the eye. */
+function bow(q,a){if(q.cut.length!==2)return q;let[i,j]=q.cut;if(j!==i+1&&!(i===0&&j===q.length-1))return q;
+  const s=j===i+1?i:j,A=q[s],B=q[(s+1)%q.length],o=q.slice(),add=[];
+  for(let k=1;k<8;k++){const t=k/8,d=TW*.065*Math.sin(Math.PI*t);add.push([A[0]+(B[0]-A[0])*t+Math.sin(a)*d,A[1]+(B[1]-A[1])*t+Math.cos(a)*d])}
+  o.splice(s+1,0,...add);return o}
+/* How far a tube holding this much can tip before it reaches the lip. */
+function brim(units){const P=glassShape(),w=TW-6,v=volume(P,units);let lo=0,hi=Math.PI/2;
+  for(let i=0;i<18;i++){const m=(lo+hi)/2;area(below(P,m,w*Math.sin(m)))>v?lo=m:hi=m}return lo*180/Math.PI}
+const poly=p=>'polygon('+p.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join()+')';
+/* cols: colours from the bottom up; amount: how many parts are in the tube just now; wave: height of each point of the top surface (only when upright). */
+function wet(el,cols,amount,deg,wave){
+  const g=el.querySelector('.glass');let w=g.querySelector('.wet'),k=cols.join();
+  if(!w){w=document.createElement('div');w.className='wet';g.insertBefore(w,g.firstChild);g.classList.add('iswet')}
+  if(w._k!==k){w._k=k;w.innerHTML=cols.slice().reverse().map(c=>`<i style="background:${segBg(c)}"></i>`).join('')+'<b></b>'}
+  const P=glassShape(),a=deg*Math.PI/180,n=cols.length,top=w.lastChild;
+  /* The layer whose surface shows. As a colour starts or runs out there is a moment with almost none of it: the one below keeps the surface then, or it would blink. */
+  let tj=-1;cols.forEach((c,j)=>{if(amount>j+.02)tj=j});if(tj<0)top.style.display='none';
+  cols.forEach((c,j)=>{const u=Math.min(j+1,amount),e=w.children[n-1-j];
+    if(j>tj){e.style.clipPath='polygon(0 0)';return}
+    let q;if(wave&&j===tj){const y=SEG*4.45-3-u*SEG,W=TW-6;q=[];for(let i=0;i<=16;i++)q.push([W*i/16,y-Math.max(-TW*.05,wave(i/16))]);q.push([W,SEG*4.5],[0,SEG*4.5])}
+    else{q=level(P,a,volume(P,u));if(j<tj)q=bow(q,a)}
+    if(j===tj){const f=wave?{cut:[0,1],0:[0,SEG*4.45-3-u*SEG],1:[TW-6,SEG*4.45-3-u*SEG]}:q;
+      if(f.cut.length===2){let A=f[f.cut[0]],B=f[f.cut[1]];if(A[0]>B[0])[A,B]=[B,A];const len=Math.hypot(B[0]-A[0],B[1]-A[1]);
+        top.style.cssText=`background:${segBg(c)};width:${len.toFixed(1)}px;transform:translate(${A[0].toFixed(1)}px,${A[1].toFixed(1)}px) rotate(${Math.atan2(B[1]-A[1],B[0]-A[0]).toFixed(3)}rad) translateY(-50%)`}}
+    e.style.clipPath=q.length>2?poly(q):'polygon(0 0)'});
+}
+function dry(el,cols){const g=el.querySelector('.glass'),w=g.querySelector('.wet');if(w)w.remove();g.classList.remove('iswet');
+  if(cols){el._k=null;el.querySelector('.liquid').innerHTML=cols.map(c=>`<div class="seg" style="background:${segBg(c)}"></div>`).join('')}}
+function pose(el,x,y,a){el._pose=[x,y,a];el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${a.toFixed(1)}deg)`}
+/* Runs draw(0..1) over ms, once a frame. A newer run on the same tube, or a new level, ends it. */
+function run(el,ms,draw,done){const me=el._run={},t0=performance.now();
+  (function f(now){if(el._run!==me||!el.isConnected)return;const k=Math.max(0,Math.min(1,(now-t0)/ms));draw(k);k<1?requestAnimationFrame(f):done&&done()})(t0)}
+const pourPace=x=>x*(.55+.45*x*(3-2*x)); // starts as a trickle, then runs
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+/* Glide back to its place, the liquid settling as it goes. */
+function glideHome(el,cols,done){
+  const[x,y,a]=el._pose||[0,0,0],up=el.classList.contains('sel')?-16:0;el.classList.add('pouring');
+  run(el,reduce?1:250,k=>{const e=ease(k),b=a*(1-e);pose(el,x*(1-e),y+(up-y)*e,b);wet(el,cols,cols.length,b+(reduce?0:Math.sin(k*9)*7*(1-k)*Math.sign(a||1)*(k>.3?1:0)))},
+    ()=>{el.style.transform='';el._pose=null;el.classList.remove('pouring');dry(el);done&&done()});
+}
+
+/* Press and hold: the tube lifts and follows the finger, and pours when let go over a tube that can take it.
+   Anywhere else it glides home. A press without moving is a tap: pick one, then the other. */
+const home=i=>{const e=tubeEls[i];return{x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight}}; // resting place, ignoring any movement
+function tubeAt(x,y,from=-1){
+  const b=board.getBoundingClientRect();let best=-1,bd=1e9;x-=b.left;y-=b.top;
+  tubeEls.forEach((_,i)=>{if(i===from)return;const r=home(i);
+    const dx=Math.max(r.x-x,0,x-r.x-r.w),dy=Math.max(r.y-y,0,y-r.y-r.h);
+    if(dx>(from<0?10:r.w*.5)||dy>34)return;
+    // Small hands: when carrying, a near miss counts for a tube that fits. Being right on a tube always wins.
+    const d=Math.hypot(dx,dy)+(from>=0&&(dx||dy)&&!canPour(from,i)?1000:0)+Math.abs(x-r.x-r.w/2)/1000;
+    if(d<bd){bd=d;best=i}});
   return best;
 }
-let gest=null;
-board.addEventListener('pointerdown',e=>{
-  if(!S||S.paused||S.over)return;
-  gest={touched:[]};const i=tubeAt(e.clientX,e.clientY);if(i>=0)gest.touched.push(i);
-});
-addEventListener('pointermove',e=>{
-  if(!gest)return;const i=tubeAt(e.clientX,e.clientY);
-  if(i>=0&&gest.touched[gest.touched.length-1]!==i)gest.touched.push(i);
-},{passive:true});
-function endGesture(){
-  if(!gest)return;const t=gest.touched;gest=null;
-  if(!t.length){if(!busy&&!S.paused&&!S.over)kit.hint.wrong();return}
-  if(busy||S.paused||S.over)return;
-  const from=t[0],to=t[t.length-1];
-  if(from===to){tap(from);return}
-  const src=S.tubes[from];
-  if(src.length&&!isDone(src)){S.sel=from;tap(to)}else tap(to);
+/* Which way a pouring tube leans: its body swings towards where it came from, or into the screen if it came from straight above or below. */
+function leanFor(si,di){const s=home(si),d=home(di);
+  return Math.abs(d.x-s.x)>2?(d.x>s.x?1:-1):(d.x+d.w/2>board.clientWidth/2?1:-1)}
+const canLift=i=>S.tubes[i].length>0&&!isDone(S.tubes[i])&&!pend[i];
+function letGo(){
+  if(!gest)return;const g=gest;gest=null;cancelAnimationFrame(g.raf);
+  tubeEls.forEach(e=>e.classList.remove('ready'));
+  const el=tubeEls[g.i];if(el){el.classList.remove('held');el.classList.toggle('sel',S.sel===g.i);if(g.moved)glideHome(el,g.cols)}
 }
-addEventListener('pointerup',endGesture);addEventListener('pointercancel',()=>{gest=null});
+board.addEventListener('pointerdown',e=>{
+  if(gest&&(e.isPrimary||performance.now()-gest.seen>1500))letGo(); // the last finger has gone, even if the phone never reported its lift
+  if(!S||S.paused||S.over||gest)return; // a second finger never disturbs the tube being carried
+  const i=tubeAt(e.clientX,e.clientY);
+  if(i<0){kit.hint.wrong();return}
+  tubeEls.forEach(e=>{e.classList.remove('hint','no');e.style.animationDelay=''});
+  gest={id:e.pointerId,seen:performance.now(),i,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,cx:0,cy:-16,tilt:0,sl:0,sv:0,moved:false,over:-1,raf:0,last:0};
+  if(S.sel<0&&canLift(i)){tubeEls[i].classList.add('sel');kit.sfx('tap');tpBuzz('light')}
+});
+function carry(now){
+  const g=gest;if(!g||!g.moved)return;
+  const dt=Math.min(.05,(now-g.last)/1000||.016);g.last=now;
+  const tx=g.x-g.x0,ty=g.y-g.y0-home(g.i).h*.22,px=g.cx;
+  const k=1-Math.exp(-dt*30);g.cx+=(tx-g.cx)*k;g.cy+=(ty-g.cy)*k;
+  const sway=Math.max(-12,Math.min(12,(g.cx-px)/dt*.02)),want=reduce?0:g.over>=0?leanFor(g.i,g.over)*Math.min(40,g.brim-4):sway;
+  g.tilt+=(want-g.tilt)*(1-Math.exp(-dt*12));
+  // The liquid lags behind the hand and sloshes back.
+  const v=(g.cx-px)/dt;g.sv+=((v-(g.v||0))*.16-g.sl*190-g.sv*9)*dt*(reduce?0:1);g.v=v;g.sl=Math.max(-16,Math.min(16,g.sl+g.sv*dt));
+  pose(tubeEls[g.i],g.cx,g.cy,g.tilt);wet(tubeEls[g.i],g.cols,g.cols.length,g.tilt+g.sl);
+  g.raf=requestAnimationFrame(carry);
+}
+addEventListener('pointermove',e=>{
+  const g=gest;if(!g||e.pointerId!==g.id)return;g.seen=performance.now();
+  g.x=e.clientX;g.y=e.clientY;
+  if(!g.moved){
+    if(Math.hypot(g.x-g.x0,g.y-g.y0)<8||!canLift(g.i))return;
+    g.moved=true;S.sel=-1;render();const el=tubeEls[g.i];el._run=null;el.classList.remove('pouring');el.classList.add('held');
+    if(el._pose)[g.cx,g.cy,g.tilt]=el._pose;g.cols=S.tubes[g.i].slice();g.brim=brim(g.cols.length);g.last=performance.now();g.raf=requestAnimationFrame(carry);
+  }
+  const o=tubeAt(g.x,g.y,g.i),ok=o>=0&&canPour(g.i,o)?o:-1;
+  if(ok!==g.over){if(g.over>=0)tubeEls[g.over].classList.remove('ready');if(ok>=0){tubeEls[ok].classList.add('ready');tpBuzz('light')}g.over=ok}
+},{passive:true});
+addEventListener('pointerup',e=>{
+  const g=gest;if(!g||e.pointerId!==g.id)return;
+  if(!g.moved){
+    const t=tubeAt(e.clientX,e.clientY);letGo();
+    if(Math.hypot(e.clientX-g.x0,e.clientY-g.y0)<8||t===g.i)tap(g.i);
+    else if(t>=0)tap(t); // swiped from an empty or finished tube
+    return;
+  }
+  const o=tubeAt(e.clientX,e.clientY,g.i);
+  if(o>=0&&canPour(g.i,o)){
+    gest=null;cancelAnimationFrame(g.raf);tubeEls.forEach(x=>x.classList.remove('ready'));
+    tubeEls[g.i].classList.remove('sel');pour(g.i,o);return;
+  }
+  letGo();if(o>=0)refuse(o);
+});
+addEventListener('pointercancel',e=>{if(gest&&e.pointerId===gest.id)letGo()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)letGo()});
 /* ---------- hint ----------
    When the touch-here hand appears (see hint in the shared frame) the two tubes also lift and shake: the one to pour from, then the one to pour into.
    A quick solver looks for a move that leads to a full solve; if it can't find one fast, it picks the most helpful-looking pour. */
@@ -854,6 +1056,8 @@ function movesFor(T){
   }
   return out.sort((x,y)=>y[3]-x[3]);
 }
+/* The whole solution is remembered, because solving afresh after every pour can send the hand round in circles. */
+let route={};
 function findHint(){
   const seen=new Set();let nodes=0;
   const key=T=>T.map(t=>t.join('')).sort().join('|');
@@ -867,80 +1071,133 @@ function findHint(){
     }
     return null;
   }
+  const at=T=>T.map(t=>t.join('')).join('|'),now=at(S.tubes);
+  if(route[now])return route[now]; // still on the way we were already showing
   const path=dfs(S.tubes.map(t=>t.slice()),0);
-  if(path&&path.length)return path[0];
+  if(path&&path.length){
+    route={};const T=S.tubes.map(t=>t.slice());
+    for(const [a,b] of path){route[at(T)]=[a,b];const c=T[a][T[a].length-1];while(T[a].length&&T[a][T[a].length-1]===c&&T[b].length<CAP)T[b].push(T[a].pop())}
+    return path[0];
+  }
   const m=movesFor(S.tubes)[0];return m?[m[0],m[1]]:null;
 }
 function shake(m){
-  m.forEach((i,n)=>{const g=tubeEls[i]?.querySelector('.glass');if(!g)return;
+  m.forEach((i,n)=>{const g=tubeEls[i];if(!g)return;
     g.classList.remove('hint');void g.offsetWidth;g.style.animationDelay=(n*0.45)+'s';g.classList.add('hint');
-    setTimeout(()=>g.classList.remove('hint'),1700)});
+    setTimeout(()=>{g.classList.remove('hint');g.style.animationDelay=''},1700)});
 }
 let wait=ms=>new Promise(r=>setTimeout(r,ms));
 
+function refuse(i){
+  const el=tubeEls[i];el.classList.remove('no');void el.offsetWidth;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),400);
+  $('hint').textContent='That colour can only go on the same colour or into an empty tube.';kit.sfx('bad');kit.hint.wrong();
+}
 function tap(i){
-  if(busy||S.over||S.paused)return;
+  if(S.over||S.paused)return;
   if(S.sel<0){ if(!S.tubes[i].length||isDone(S.tubes[i])){kit.hint.wrong();return} S.sel=i; render(); return; }
   if(i===S.sel){S.sel=-1;render();return}
   if(!canPour(S.sel,i)){
     if(S.tubes[i].length&&!isDone(S.tubes[i])){S.sel=i;render();} // switch selection
-    else{ $('hint').textContent='That colour can only go on the same colour or into an empty tube.';kit.sfx('bad');kit.hint.wrong(); }
+    else refuse(i);
     return;
   }
   pour(S.sel,i);
 }
 
-async function pour(si,di){
-  busy=true;$('hint').textContent='';kit.sfx('pour');tpBuzz('light');
-  const src=tubeEls[si],dst=tubeEls[di];
-  const br=board.getBoundingClientRect(),sr=src.getBoundingClientRect(),dr=dst.getBoundingClientRect();
-  const lift=16, dir=dr.left>=sr.left?1:-1;
-  const tx=(dr.left+dr.width/2)-(sr.left+sr.width/2)-dir*dr.width*0.18;
-  const ty=(dr.top-14)-(sr.top+lift);
-  src.classList.add('pouring');
-  src.style.transform=`translate(${tx}px,${ty}px) rotate(${dir*100}deg)`;
-  await wait(330);
-
-  const from=S.tubes[si],color=from[from.length-1];
-  let run=0;for(let j=from.length-1;j>=0&&from[j]===color;j--)run++;
-  const k=Math.min(run,CAP-S.tubes[di].length); // pour every matching part that fits
-  const seg=parseFloat(getComputedStyle(board).getPropertyValue('--seg'));
-  const st=document.createElement('div');st.className='stream';st.style.background=COLORS[color];
-  st.style.left=(dr.left-br.left+dr.width/2-3.5)+'px';st.style.top=(dr.top-br.top-12)+'px';
-  board.appendChild(st);
-  const fillTop=dr.height-3-(S.tubes[di].length+k)*seg;
-  requestAnimationFrame(()=>{st.style.height=Math.max(10,fillTop+12+seg*.6)+'px'});
-  const segs=[...src.querySelectorAll('.seg')].slice(-k);
-  const news=[...Array(k)].map(()=>{const ns=document.createElement('div');ns.className='seg';
-    ns.style.background=segBg(color);ns.style.height='0px';dst.querySelector('.liquid').appendChild(ns);return ns});
-  const dur=300+120*(k-1);
-  segs.concat(news).forEach(e=>e.style.transitionDuration=dur+'ms');
-  await wait(130);
-  segs.forEach(e=>e.style.height='0px');
-  news.forEach(e=>e.style.height=seg+'px');
-  await wait(dur+20);
-  st.style.opacity='0';
-  src.style.transform='';src.classList.remove('pouring');
-  await wait(300);
-  st.remove();
-
-  S.hist.push(S.tubes.map(t=>t.slice()));
-  for(let j=0;j<k;j++)S.tubes[di].push(S.tubes[si].pop());
-  if(S.hist.length>20)S.hist.shift();
-  S.sel=-1;
-  const p=potential(S.tubes);
-  let gain=0;
+function pour(si,di){
+  const g=S,from=S.tubes[si],to=S.tubes[di],color=from[from.length-1];
+  const k=Math.min(stackSize(from),CAP-to.length); // pour every matching part that fits
+  S.hist.push(S.tubes.map(t=>t.slice()));if(S.hist.length>20)S.hist.shift();
+  for(let j=0;j<k;j++)to.push(from.pop());
+  const p=potential(S.tubes);let gain=0;
   if(p>S.best){gain=p-S.best;S.best=p;S.pts+=gain}
-  const justDone=isDone(S.tubes[di]);
-  render();busy=false;render();
-  if(gain)floatText('+'+gain,dr.left-br.left+dr.width/2,dr.top-br.top-20);
-  if(justDone){celebrate(false);kit.sfx('good');tpBuzz('medium')}
-  if(solved())win();
-  else{save();if(!anyMoves())stuck();}
+  const justDone=isDone(to),level=to.length;
+  S.sel=-1;active++;pend[si]++;pend[di]++;
+  $('hint').textContent='';render();save();
+  const ready=Promise.all([flow[si],flow[di]]);
+  let back=null;
+  const filled=ready.then(()=>S===g&&showPour(g,si,di,color,k,level-k)).then(r=>{
+    if(S!==g)return;back=r.back;
+    pend[di]--;syncTube(di);
+    const d=home(di);if(gain)floatText('+'+gain,d.x+d.w/2,d.y-20);
+    if(justDone){celebrate(false);kit.sfx('good');tpBuzz('medium')}
+  });
+  flow[di]=filled;
+  flow[si]=filled.then(()=>back).then(()=>{
+    if(S!==g)return;
+    pend[si]--;active--;render();settled();
+  });
+}
+/* Just the picture of a pour. The tube tips only as far as its liquid needs to reach the lip, the lip stays over the other
+   tube, and one unbroken stream runs from it to the rising surface. had: parts already in the tube being filled.
+   Resolves when the last drop lands; back resolves when the tube is home again. */
+function showPour(g,si,di,color,k,had){return new Promise(landed=>{
+  const src=tubeEls[si],dst=tubeEls[di],dir=leanFor(si,di);
+  const a=src._show.slice(),b=dst._show.slice(),n=a.length,left=a.slice(0,n-k),grown=b.concat(Array(k).fill(color));
+  let goneHome;const back=new Promise(r=>goneHome=r);
+  const end=()=>{src._show=left;dst._show=grown};
+  src.classList.remove('held');src.classList.add('pouring');
+  if(reduce){end();kit.sfx('pour');tpBuzz('light');dry(src,left);dry(dst,grown);src.classList.remove('pouring');src.style.transform='';src._pose=null;src._run=null;
+    wait(160).then(()=>{goneHome();landed({back})});return}
+  /* Where the tube must be for its lip to sit at the pouring point when tipped by deg. */
+  const lip=()=>{const d=home(di);return[d.x+d.w/2-dir*7,d.y-15]};
+  const aim=deg=>{const s=home(si),c=deg*dir*Math.PI/180,ox=dir*(TW/2-4),oy=3,[lx,ly]=lip();
+    return[lx-(s.x+s.w/2)-(ox*Math.cos(c)-oy*Math.sin(c)),ly-s.y-(ox*Math.sin(c)+oy*Math.cos(c)),deg*dir]};
+  const from=src._pose||[0,src.classList.contains('sel')?-16:0,0],a0=brim(n);
+  run(src,230,t=>{const e=ease(t),q=aim(a0);pose(src,from[0]+(q[0]-from[0])*e,from[1]+(q[1]-from[1])*e-Math.sin(e*Math.PI)*14,from[2]+(q[2]-from[2])*e);wet(src,a,n,src._pose[2])},()=>{
+    if(S!==g)return;
+    kit.sfx('pour');
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','stream');svg.innerHTML='<g></g><circle/><path/><path fill="#fff" opacity=".35"/>';board.appendChild(svg);
+    const[dropsG,bead,body,shine]=svg.children;bead.setAttribute('fill',COLORS[color]);body.setAttribute('fill',COLORS[color]);dropsG.setAttribute('fill',COLORS[color]);
+    const G=2600,T=360+190*(k-1),t0=performance.now(),drops=[],wide=Math.max(7,TW*.23);let lands=0,tick=0,prev=t0,homeward=false;
+    const fallTo=y=>Math.sqrt(2*Math.max(0,y)/G)*1000;
+    if(dst._pose){dst._pose=null;dst.style.transform='';dst.classList.remove('pouring')} // it was still gliding home
+    const me=dst._run={};
+    (function f(now){
+      if(S!==g||dst._run!==me||!dst.isConnected){svg.remove();return}
+      const t=now-t0,dt=Math.min(.04,(now-prev)/1000);prev=now;
+      const[lx,ly]=lip(),d=home(di),floor=d.y+d.h-3;
+      /* out of one tube... */
+      const out=Math.min(1,t/T),o=k*pourPace(out);
+      if(out<1){const deg=Math.max(a0,brim(n-o));const q=aim(deg);pose(src,...q);wet(src,a,n-o,q[2])}
+      else if(!homeward){homeward=true;dry(src,left);src._show=left;glideHome(src,left,goneHome)}
+      /* ...and into the other, a moment later: the time it takes to fall */
+      const top=floor-had*SEG,hit=fallTo(top-ly),inn=Math.max(0,Math.min(1,(t-hit)/T)),fill=k*pourPace(inn);
+      const surf=floor-(had+fill)*SEG,calm=t>hit?Math.min(1,(t-hit)/120)*(inn<1?1:Math.max(0,1-(t-hit-T)/260)):0;
+      wet(dst,grown,Math.max(had+fill,had||.001),0,calm>0&&fill>0?x=>{const c=(x-.5-(-dir*.05));
+        return calm*(Math.sin(x*9+t*.021)*1.6+Math.sin(x*15-t*.03)*.9-(inn<1?Math.exp(-c*c*60)*3.2:0))}:null);
+      /* one unbroken stream: its head falls at the start, its tail lets go at the end */
+      const head=Math.min(surf+4,ly+.5*G*(t/1000)**2+4),ts=Math.max(0,t-T)/1000,start=ly+.5*G*ts*ts;
+      if(start<surf&&head>start+1){
+        const N=10,R=[],Lf=[];for(let i=0;i<=N;i++){const y=start+(head-start)*i/N,h=Math.max(0,y-ly),
+          x=lx+dir*(Math.sqrt(h)*.62),
+          thin=(.62+.38*Math.exp(-h/26))*(t<90?.5+t/180:1)*(ts?Math.max(.35,1-ts*4):1),
+          w=wide/2*thin*(1+.1*Math.sin(y*.11-t*.03))*(i===0&&ts?.45:1)+(head>=surf+3&&i===N?1.6:0);
+          Lf.push([x-w,y]);R.unshift([x+w,y])}
+        const line=q=>q.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+        bead.setAttribute('cx',lx-dir*.5);bead.setAttribute('cy',ly);bead.setAttribute('r',ts?0:wide*.54);
+        body.setAttribute('d','M'+line(Lf)+'L'+line(R)+'Z');
+        const m=Lf.slice(1,-1).map(p=>[p[0]+1.8,p[1]]);shine.setAttribute('d','M'+line(m)+'L'+line(m.slice().reverse().map(p=>[p[0]+1.5,p[1]]))+'Z');
+      }else{body.setAttribute('d','');shine.setAttribute('d','')}
+      /* little splashes that stay inside the tube */
+      if(t>hit&&inn<1&&now-tick>62){tick=now;tpBuzz('light');const s=Math.random()<.5?-1:1;drops.push({x:lx+dir*5+s*4,y:surf-1,vx:s*(18+Math.random()*34),vy:-(70+Math.random()*80),r:1.5+Math.random()*1.7})}
+      for(const p of drops){p.vy+=700*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const m=5+p.r;p.x=Math.max(d.x+m,Math.min(d.x+d.w-m,p.x));if(p.y>surf+2)p.r=0}
+      dropsG.innerHTML=drops.filter(p=>p.r).map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}"/>`).join('');
+      if(inn>=1&&!lands){lands=1;dst._show=grown;body.remove();shine.remove();bead.remove();landed({back})}
+      if(inn<1||calm>0){requestAnimationFrame(f);return}
+      svg.remove();dst._run=null;dry(dst,grown);if(!pend[di])syncTube(di);
+    })(t0);
+  });
+})}
+/* Level finished or stuck? Asked once every pour has landed, and again after a pause. */
+function settled(){
+  if(active||S.over||S.paused)return;
+  if(solved()){letGo();win()}else if(!anyMoves()){letGo();stuck()}
 }
 function floatText(txt,x,y){
-  const f=document.createElement('div');f.className='float';f.textContent=txt;f.style.left=x+'px';f.style.top=y+'px';
-  board.appendChild(f);setTimeout(()=>f.remove(),1150);
+  const f=document.createElement('div');f.className='float';f.textContent=txt;f.style.top=y+'px';f.style.whiteSpace='nowrap';
+  board.appendChild(f);const b=board.getBoundingClientRect().left,h=f.offsetWidth*.55+10;f.style.left=Math.max(h-b,Math.min(innerWidth-h-b,x))+'px'; /* keep the whole of it on screen, however long it is */
+  setTimeout(()=>f.remove(),1150);
 }
 function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 
@@ -960,25 +1217,25 @@ function win(){
     extra:unlock?'A new colour and tube next level!':'',onNext:()=>startLevel(next,S.total)});
 }
 function stuck(){
-  const b=[];if(S.undos&&S.hist.length)b.push(['↶ Undo',undo]);b.push(['Restart this level',restart]);
+  const b=[];if(S.undos&&S.hist.length)b.push(['Undo',undo]);b.push(['Restart this level',restart]);
   kit.card('No moves left','Every tube is blocked. Undo a pour or start the level again.',b);
 }
 /* Touch-here hand: the first 3 levels show every pour; after that only when stuck. Points at a pour that leads to a solve. */
 const tubePt=i=>()=>{const el=tubeEls[i];if(!el||!el.isConnected)return null;const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height*.55}};
-kit.hint.setup({guided:()=>!!S&&S.level<=3,ready:()=>!!S&&!S.paused&&!S.over&&!busy,
+kit.hint.setup({guided:()=>!!S&&S.level<=3,ready:()=>!!S&&!S.paused&&!S.over&&!active&&!gest,
   find(){const m=findHint();if(!m)return null;shake(m);
     const seq=S.sel===m[0]?[m[1]]:S.sel>=0?[S.sel,m[0],m[1]]:[m[0],m[1]];
-    return {kind:'tap',pts:seq.map(tubePt)}}});
+    return {kind:S.sel<0?'drag':'tap',pts:seq.map(tubePt)}}});
 function undo(){
-  if(busy||!S.hist.length||!S.undos)return;
+  if(active||!S.hist.length||!S.undos)return;letGo();
   S.tubes=S.hist.pop();S.undos--;S.sel=-1;render();save();
 }
 function restart(){startLevel(S.level,S.total,S.start)}
 $('undo').onclick=undo;
 
 function pause(){if(!S||S.over||kit.isOpen())return;kit.menu()}
-function relayout(){if(!S)return;layoutBoard();render()}
-function resume(){S.paused=false;lastTick=performance.now();relayout()}
+function relayout(){if(!S)return;letGo();layoutBoard();render()}
+function resume(){S.paused=false;lastTick=performance.now();relayout();settled()}
 
 addEventListener('pagehide',save);
 
@@ -1003,9 +1260,11 @@ function resize(){
   DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;
   cv.width=W*DPR;cv.height=H*DPR;bgx.setTransform(DPR,0,0,DPR,0,0);
   stars=[...Array(Math.round(W*H/9000))].map(()=>({x:Math.random()*W,y:Math.random()*H*0.6,r:Math.random()*1.4+.4,p:Math.random()*6}));
-  if(S){layoutBoard();render()}
+  strip=document.createElement('canvas');Garden(strip,W,H-groundY()+100,DPR,'night');
+  relayout();
 }
-const groundY=()=>H-Math.min(150,H*.22)*0.42;
+var strip;
+function groundY(){return H-Math.min(150,H*.22)*0.42}
 function ell(x,y,rx,ry,c,rot=0){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
 /* Critters come from the shared Itty Critters engine (night cast). Drag one onto a tube, a score box, a button or the title and it sits there;
    a tube that gets poured scares its passenger off; a quick tap makes it flip. */
@@ -1029,12 +1288,7 @@ function frame(now){
   for(const s of stars){ctx.globalAlpha=(window.TP&&TP.noFlash)?.7:.4+.6*Math.abs(Math.sin(t*1.3+s.p));ell(s.x,s.y,s.r,s.r,'#fff')}
   ctx.globalAlpha=1;
   ell(W*.86,H*.25,28,28,'#fff1c4');ell(W*.86+10,H*.25-6,24,24,'#1f2154');
-  const gy=groundY();
-  ctx.fillStyle='#2f5a4a';ctx.beginPath();ctx.moveTo(0,gy-30);
-  for(let x=0;x<W+20;x+=20)ctx.lineTo(x,gy-34+Math.sin(x/90)*14);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
-  ctx.fillStyle='#3f7d55';ctx.beginPath();ctx.moveTo(0,gy);
-  for(let x=0;x<W+20;x+=20)ctx.lineTo(x,gy-6+Math.sin(x/60+1)*4);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
-  for(let x=12;x<W;x+=46){ell(x,gy+18+(x%3)*8,3,3,['#ff8fd1','#ffd23f','#fff'][x%3])}
+  if(strip)ctx.drawImage(strip,0,groundY()-100,W,H-groundY()+100);
 
   requestAnimationFrame(frame);
 }
@@ -1047,7 +1301,7 @@ resize();
 const saved=load();
 if(saved.tubes){
   S={...saved,sel:-1,over:false,paused:true};
-  layoutBoard();render();kit.welcome(resume,restart);
+  layoutBoard();buildTubes();render();kit.welcome(resume,restart);
 }else{startLevel(saved.level||1,saved.total||0);S.paused=true;kit.start(resume)}
 requestAnimationFrame(frame);
 </script>

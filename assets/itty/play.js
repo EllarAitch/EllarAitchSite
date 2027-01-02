@@ -1,9 +1,9 @@
-/* Runs the app's real games (version 1.0) on the page. A game loads only when someone presses Play, so the page stays
+/* Runs the app's real games (version 1.1) on the page. A game loads only when someone presses Play, so the page stays
    quick and a thumb can scroll past the picture. The frame is sandboxed, silent, and nothing is saved or sent. */
 (function () {
   var box = document.getElementById("play"); if (!box) return;
   var screen = box.querySelector(".screen"), go = box.querySelector(".go"), more = box.querySelector(".more");
-  var tabs = box.querySelectorAll(".pick button"), game = "pour", frame, won = 0, LEVELS = 3;
+  var tabs = box.querySelectorAll(".pick button"), game = "blocks", frame, won = 0, LEVELS = 3;
   function close() { if (frame) frame.remove(); frame = null; won = 0; more.hidden = true; go.hidden = false; }
   function pick(b) {
     game = b.dataset.g; close();
