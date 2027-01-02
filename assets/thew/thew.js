@@ -99,12 +99,20 @@ for (const i of document.querySelectorAll('.badge img')) {
 
 // First screen: habit, quotes and Fortuna's coin side by side; a tap swaps what shows above them
 const DOC = document.documentElement.dataset;
+// Counts a tap by name (no one is identified). Taps from a paid ad carry where the ad ran: -ad-ig, -ad-tiktok
+const SRC = /[?&]utm_source=(ig|fb|tiktok)\b/i.exec(location.search), AD = DOC.ad ? '-ad' + (SRC ? '-' + SRC[1].toLowerCase() : '') : '', told = new Set();
+const tell = (name, title) => {
+  if (told.has(name)) return; told.add(name);
+  const go = (n) => { if (window.goatcounter?.count) window.goatcounter.count({ path: name + AD, title: title + (AD ? ' (from ad)' : ''), event: true }); else if (n) setTimeout(go, 500, n - 1); };
+  go(20);
+};
 {
   const bs = [...$('#tabs').children], show = (t) => { DOC.tab = t; for (const b of bs) b.setAttribute('aria-pressed', b.dataset.tab === t); };
-  for (const b of bs) b.addEventListener('click', () => show(b.dataset.tab));
+  for (const b of bs) b.addEventListener('click', () => { show(b.dataset.tab); tell(`tap-thew-tab-${b.dataset.tab}`, `THEW page: ${b.dataset.tab} tab`); });
   show(DOC.tab);
+  if (DOC.android) tell('android-thew', 'THEW page: opened on Android');
   // App Store taps from a paid ad are counted separately
-  if (DOC.ad) for (const a of document.querySelectorAll('[data-goatcounter-click="click-app-store-thew"]')) { a.dataset.goatcounterClick += '-ad'; a.dataset.goatcounterTitle += ' (from ad)'; }
+  if (DOC.ad) for (const a of document.querySelectorAll('[data-goatcounter-click="click-app-store-thew"]')) { a.dataset.goatcounterClick += AD; a.dataset.goatcounterTitle += ' (from ad)'; }
 }
 
 // First screen: tap for a new quote and wallpaper
@@ -131,7 +139,7 @@ const HERO = [
     q.classList.add('out'); old.classList.remove('on'); i.classList.add('on');
     setTimeout(() => { q.textContent = HERO[n][1]; q.classList.remove('out'); busy = false; pic((n + 1) % HERO.length); }, 350);
   };
-  $('#next').addEventListener('click', go);
+  $('#next').addEventListener('click', () => { go(); tell('tap-thew-quote', 'THEW page: tapped for a new quote'); });
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) timer = setTimeout(() => { if (DOC.tab === 'quotes') go(); }, 5500); // moves once by itself, so people see it can
   window.addEventListener('load', () => pic(1));
 }
@@ -180,9 +188,11 @@ const HERO = [
 // The habit button: three presses fill the week
 for (const box of document.querySelectorAll('.press')) {
   const days = [...box.querySelector('.week').children], img = box.querySelector('.pb img'), say = box.querySelector('.say'), on = [0, 2, 4]; let n = 0;
-  const SAY = ['1 of 3. Off you go.', '2 of 3. One more.', '3 of 3. Bronze earned, and the rest are rest days.'];
+  const SAY = ['1 of 3. Off you go.', '2 of 3. One more.', DOC.ad ? 'Week one done, and bronze is yours. Now do it for real.' : '3 of 3. Bronze earned, and the rest are rest days.'];
   new Image().src = './assets/thew/btn-bronze.webp';
   box.querySelector('.pb').addEventListener('click', () => {
+    tell('tap-thew-habit', 'THEW page: pressed the habit button');
+    box.classList.toggle('won', n === 2);
     if (n === 3) { n = 0; days.forEach((d) => { d.className = ''; }); img.src = './assets/thew/btn-own.webp'; say.textContent = 'New week. Same one thing.'; return; }
     days[on[n]].className = 'y'; say.textContent = SAY[n++];
     if (n === 3) { img.src = './assets/thew/btn-bronze.webp'; days.forEach((d) => { if (!d.className) d.className = 'r'; }); }
@@ -194,7 +204,7 @@ for (const box of document.querySelectorAll('.dare')) {
   const D = [['Courage', 'Make the call', 'Make the phone call you’ve been putting off.'], ['Honesty', 'Keep your word', 'Do one thing you told someone you’d do.'], ['Courage', 'Be a beginner', 'Try something you might be bad at.'], ['Honesty', 'Real answer', 'When someone asks how you are, tell them the truth.'], ['Courage', 'Ask for help', 'Let one person help you with something you’ve been doing alone.'], ['Honesty', 'Give the credit', 'Tell people whose idea or work it really was.']];
   let n = 0, turn = 0, busy = false; const card = box.querySelector('.card'), coin = box.querySelector('.cn');
   coin.addEventListener('click', () => {
-    if (busy) return; busy = true; turn += 900; coin.style.transform = `rotateY(${turn}deg)`; card.style.opacity = 0;
+    if (busy) return; busy = true; turn += 900; tell('tap-thew-coin', 'THEW page: flipped the coin'); coin.style.transform = `rotateY(${turn}deg)`; card.style.opacity = 0;
     setTimeout(() => {
       const [v, t, d] = D[n++ % D.length]; card.textContent = '';
       for (const [tag, x] of [['i', v], ['b', t], ['span', d]]) { const e = document.createElement(tag); e.textContent = x; card.append(e); }

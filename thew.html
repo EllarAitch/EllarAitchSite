@@ -16,10 +16,11 @@
 <meta name="apple-itunes-app" content="app-id=6849858164">
 <meta name="theme-color" content="#121213">
 <link rel="preload" as="font" type="font/woff2" href="./assets/thew/f/cinzel-400.woff2" crossorigin>
+<link rel="preload" as="image" href="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1798416000" fetchpriority="high">
 <link rel="stylesheet" href="./assets/thew/thew.css">
 <link rel="stylesheet" href="./assets/family.css">
 <script>// The first screen opens on quotes, or on the habit button for people from a paid ad (the ads show it). #habit, #quotes and #coin open that one.
-{ const d = document.documentElement.dataset, h = location.hash.slice(1); if (/[?&](utm_campaign|campaign|utm_id)=\d{9,}/.test(location.search)) d.ad = '1'; d.tab = ['habit', 'quotes', 'coin'].includes(h) ? h : d.ad ? 'habit' : 'quotes'; }</script>
+{ const d = document.documentElement.dataset, h = location.hash.slice(1); if (/[?&](utm_campaign|campaign|utm_id)=\d{9,}/.test(location.search)) d.ad = '1'; if (/Android/.test(navigator.userAgent)) d.android = '1'; d.tab = ['habit', 'quotes', 'coin'].includes(h) ? h : d.ad ? 'habit' : 'quotes'; }</script>
 </head>
 <body>
 <header class="top" id="top">
@@ -29,11 +30,12 @@
       <img src="./assets/thew-icon.png" alt="" width="104" height="104">
       <div><h1 class="name">THEW</h1><p>Daily quotes and habit tracker</p></div>
     </div>
-    <div class="get"><a class="badge" href="https://apps.apple.com/app/id6849858164" data-goatcounter-click="click-app-store-thew" data-goatcounter-title="App Store: THEW" aria-label="Download THEW on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1798416000" alt="" width="168" height="56"></a><span>Free to download.<br>No ads. No account.</span></div>
+    <div class="get"><a class="badge" href="https://apps.apple.com/app/id6849858164" data-goatcounter-click="click-app-store-thew" data-goatcounter-title="App Store: THEW" aria-label="Download THEW on the App Store"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us?releaseDate=1798416000" alt="" width="168" height="56"></a><span class="free">Free to download. <br>No ads. No account.</span><span class="noand">THEW is only on iPhone.<br>Sorry, there’s no Android version.</span></div>
   </div>
   <button class="next" id="next" type="button" aria-describedby="nq"><span class="q" id="nq" aria-live="polite">You are not behind. You are beginning.</span><small>Tap for a new quote</small></button>
   <div class="pane day">
-    <h2>One habit. One button.</h2>
+    <h2 class="usual">One habit. One button.</h2>
+    <h2 class="day1">Nobody sees day one.</h2>
     <div class="press">
       <button class="pb" type="button" aria-label="Press the habit button"><img src="./assets/thew/btn-own.webp" alt="" width="230" height="230"></button>
       <ul class="week" aria-hidden="true"><li>M</li><li>T</li><li>W</li><li>T</li><li>F</li><li>S</li><li>S</li></ul>
