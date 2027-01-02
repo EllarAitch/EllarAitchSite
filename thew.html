@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="./assets/thew/thew.css">
 <link rel="stylesheet" href="./assets/family.css">
 <script>// The first screen opens on quotes, or on the habit button for people from a paid ad (the ads show it). #habit, #quotes and #coin open that one.
-{ const d = document.documentElement.dataset, h = location.hash.slice(1); if (/[?&](utm_campaign|campaign|utm_id)=\d{9,}/.test(location.search)) d.ad = '1'; if (/Android/.test(navigator.userAgent)) d.android = '1'; d.tab = ['habit', 'quotes', 'coin'].includes(h) ? h : d.ad ? 'habit' : 'quotes'; }</script>
+{ const d = document.documentElement.dataset, h = location.hash.slice(1); if (/[?&](utm_campaign|campaign|utm_id)=\d{9,}/.test(location.search)) d.ad = '1'; if (/Android/.test(navigator.userAgent)) d.android = '1'; if (/musical_ly|trill|bytedance|tiktok/i.test(navigator.userAgent) || /[?&]utm_source=tiktok\b/.test(location.search)) d.tt = '1'; d.tab = ['habit', 'quotes', 'coin'].includes(h) ? h : d.ad ? 'habit' : 'quotes'; }</script>
 </head>
 <body>
 <header class="top" id="top">
