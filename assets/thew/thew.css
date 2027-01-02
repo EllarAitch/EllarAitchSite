@@ -68,14 +68,16 @@ h2{font-size:clamp(34px,6vw,54px);line-height:1.06;font-weight:700;letter-spacin
 @media(max-height:640px){.top{min-height:660px}}
 
 /* from a paid ad: pick up where the ad left off, press the button, and the download sits right under it */
-.day1,.noand{display:none}
+.day1,.noand,.what{display:none}
 [data-ad] .usual{display:none}
 [data-ad] .day1{display:block;font-family:Cinzel,serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.14;max-width:9em;font-size:clamp(30px,5.4svh,48px)}
 [data-ad] .store{display:contents}
 [data-ad] .who{align-self:center;gap:12px;padding-top:clamp(14px,3svh,36px)}
 [data-ad] .who img{width:46px}
 [data-ad] .who .name{font-size:20px}
-[data-ad] .who p{font-size:14px;margin-top:5px}
+/* TikTok lays a warning over the top of the page, so what THEW is sits by the button instead */
+[data-ad] .who p{display:none}
+[data-ad] .what{display:block;order:-1}
 [data-ad] .next{order:1}[data-ad] .pane{order:1}
 [data-ad] .get{order:2;flex-direction:column;justify-content:center;gap:8px;margin:0 0 clamp(12px,2.4svh,26px);text-align:center}
 [data-ad] .get .free br{display:none}
